@@ -1,5 +1,7 @@
 var NAVTREEINDEX10 =
 {
+"strings_8c.html#a30ae9be55a47f7cfacff901eb29474cf":[11,0,2,0,3,11,14],
+"strings_8c.html#a332caf791d82d31313bb4cf82a2c42fe":[11,0,2,0,3,11,8],
 "strings_8c.html#a45eb5232b0d834debb502bab38290526":[11,0,2,0,3,11,16],
 "strings_8c.html#a474676dee3629d1d25fd3ed5c4d3c944":[11,0,2,0,3,11,4],
 "strings_8c.html#a6e7d987cf34996358e70c444ae2d7d77":[11,0,2,0,3,11,1],
@@ -247,7 +249,5 @@ var NAVTREEINDEX10 =
 "structuEchoObjectPropertyObserver.html":[10,0,15],
 "structuEchoObjectPropertyObserver.html#a56a424844acf277b6fb5da2e1d627c76":[10,0,15,1],
 "structuEchoObjectPropertyObserver.html#a6a694537004f36d6ec29aa822a97ac07":[10,0,15,2],
-"structuEchoObjectPropertyObserver.html#a82abc68ee92f1303f198e48eaef96a4b":[10,0,15,0],
-"structuEchoObjectPropertyObserverManager.html":[10,0,16],
-"structuEchoObjectPropertyObserverManager.html#ab4eb3cff05c678fadfe0453051847566":[10,0,16,0]
+"structuEchoObjectPropertyObserver.html#a82abc68ee92f1303f198e48eaef96a4b":[10,0,15,0]
 };

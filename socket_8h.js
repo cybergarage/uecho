@@ -54,6 +54,7 @@ var socket_8h =
     [ "uecho_socket_datagram_packet_new", "socket_8h.html#a99d0a1b500eb99ae2ae944b0e221cca0", null ],
     [ "uecho_socket_datagram_packet_setdata", "socket_8h.html#a225995460353b9d8a969330378b57e64", null ],
     [ "uecho_socket_delete", "socket_8h.html#acb0f66d9c476c25c024aed304f3eb863", null ],
+    [ "uecho_socket_getipv4routesource", "socket_8h.html#ab03b07c99dcf209820a004428d25f645", null ],
     [ "uecho_socket_isbound", "socket_8h.html#a047b6a5343b5ff3a43b2c040eb3e8f88", null ],
     [ "uecho_socket_isboundaddress", "socket_8h.html#a385dd49670c48c129788a1e97e9f9581", null ],
     [ "uecho_socket_joingroup", "socket_8h.html#a76591f1a5080a3cb57fd91243e8d8288", null ],

@@ -72,7 +72,7 @@ var server_8h =
     [ "uecho_udp_serverlist_new", "server_8h.html#a375147d67adb25d7cd7e1e659da37379", null ],
     [ "uecho_udp_serverlist_open", "server_8h.html#ada54ed3ad9b5e8b354d91dbab41e1a7c", null ],
     [ "uecho_udp_serverlist_post", "server_8h.html#ab130bde1804c1693823e8c1fdc6662b8", null ],
-    [ "uecho_udp_serverlist_sendto", "server_8h.html#a230ec4581d07655907a9df6fc1010ed8", null ],
+    [ "uecho_udp_serverlist_sendto", "server_8h.html#abbd19ee66e723aa2f93108a18d74e673", null ],
     [ "uecho_udp_serverlist_start", "server_8h.html#ab1cf0104dd3645d5c08c723473113fcb", null ],
     [ "uecho_udp_serverlist_stop", "server_8h.html#aeeb906fbc9e0c3d962ec8dd64738af32", null ]
 ];

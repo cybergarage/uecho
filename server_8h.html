@@ -174,8 +174,8 @@ Functions</h2></td></tr>
 <tr class="separator:aec98864aa7f3ce74249cc3c6ef9a4557"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a6143fa5a331f54acf5b99317053991ad"><td class="memItemLeft" align="right" valign="top">const char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="server_8h.html#a6143fa5a331f54acf5b99317053991ad">uecho_udp_server_getaddress</a> (<a class="el" href="server_8h.html#a63853a3fefb0c38d418d6cc8c96f18af">uEchoUdpServer</a> *server)</td></tr>
 <tr class="separator:a6143fa5a331f54acf5b99317053991ad"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a230ec4581d07655907a9df6fc1010ed8"><td class="memItemLeft" align="right" valign="top"><a class="el" href="typedef_8h.html#abb452686968e48b67397da5f97445f5b">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="server_8h.html#a230ec4581d07655907a9df6fc1010ed8">uecho_udp_serverlist_sendto</a> (<a class="el" href="server_8h.html#af6e4d656d96d97b834d6226ad7d534d2">uEchoUdpServerList</a> *servers, const char *addr, <a class="el" href="typedef_8h.html#a0c8186d9b9b7880309c27230bbb5e69d">byte</a> *msg, size_t msgLen)</td></tr>
-<tr class="separator:a230ec4581d07655907a9df6fc1010ed8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abbd19ee66e723aa2f93108a18d74e673"><td class="memItemLeft" align="right" valign="top"><a class="el" href="typedef_8h.html#abb452686968e48b67397da5f97445f5b">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="server_8h.html#abbd19ee66e723aa2f93108a18d74e673">uecho_udp_serverlist_sendto</a> (<a class="el" href="server_8h.html#af6e4d656d96d97b834d6226ad7d534d2">uEchoUdpServerList</a> *servers, const char *addr, <a class="el" href="typedef_8h.html#a0c8186d9b9b7880309c27230bbb5e69d">byte</a> *msg, size_t msgLen, <a class="el" href="typedef_8h.html#abb452686968e48b67397da5f97445f5b">bool</a> *requireBoundRoute)</td></tr>
+<tr class="separator:abbd19ee66e723aa2f93108a18d74e673"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a7bf6f06b9ddfdad9b77b3743e63d524e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="typedef_8h.html#abb452686968e48b67397da5f97445f5b">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="server_8h.html#a7bf6f06b9ddfdad9b77b3743e63d524e">uecho_udp_server_start</a> (<a class="el" href="server_8h.html#a63853a3fefb0c38d418d6cc8c96f18af">uEchoUdpServer</a> *server)</td></tr>
 <tr class="separator:a7bf6f06b9ddfdad9b77b3743e63d524e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a58d7ea412c6c461c0dc635866fb7a14e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="typedef_8h.html#abb452686968e48b67397da5f97445f5b">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="server_8h.html#a58d7ea412c6c461c0dc635866fb7a14e">uecho_udp_server_stop</a> (<a class="el" href="server_8h.html#a63853a3fefb0c38d418d6cc8c96f18af">uEchoUdpServer</a> *server)</td></tr>
@@ -1704,8 +1704,8 @@ Functions</h2></td></tr>
 
 </div>
 </div>
-<a id="a230ec4581d07655907a9df6fc1010ed8" name="a230ec4581d07655907a9df6fc1010ed8"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a230ec4581d07655907a9df6fc1010ed8">&#9670;&nbsp;</a></span>uecho_udp_serverlist_sendto()</h2>
+<a id="abbd19ee66e723aa2f93108a18d74e673" name="abbd19ee66e723aa2f93108a18d74e673"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abbd19ee66e723aa2f93108a18d74e673">&#9670;&nbsp;</a></span>uecho_udp_serverlist_sendto()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1732,7 +1732,13 @@ Functions</h2></td></tr>
           <td class="paramkey"></td>
           <td></td>
           <td class="paramtype">size_t&#160;</td>
-          <td class="paramname"><em>msgLen</em>&#160;</td>
+          <td class="paramname"><em>msgLen</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="typedef_8h.html#abb452686968e48b67397da5f97445f5b">bool</a> *&#160;</td>
+          <td class="paramname"><em>requireBoundRoute</em>&#160;</td>
         </tr>
         <tr>
           <td></td>

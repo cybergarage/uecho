@@ -160,8 +160,8 @@ var NAVTREEINDEX =
 "objects__mra_8c.html#a95bf02cd9900b33b3fae6ab55545a6c7",
 "objects__mra_8c.html#ae01837b8a19c85e58406b2c751967bed",
 "server_8c.html#aa091f6469b3834990e5e96df3913bf76",
-"strings_8c.html#a45eb5232b0d834debb502bab38290526",
-"structuEchoProperty.html"
+"strings_8c.html#a30ae9be55a47f7cfacff901eb29474cf",
+"structuEchoObjectPropertyObserverManager.html"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronisation';
