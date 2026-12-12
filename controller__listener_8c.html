@@ -70,8 +70,8 @@ $(document).ready(function(){initNavTree('controller__listener_8c.html',''); ini
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr class="memitem:ad4aad8cb6b3563d28ae11a452573d854"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="controller__listener_8c.html#ad4aad8cb6b3563d28ae11a452573d854">uecho_controller_handlesearchmessage</a> (<a class="el" href="__controller_8h.html#aa71c5a22b0d52334ec5a7fb252417eb6">uEchoController</a> *ctrl, <a class="el" href="__message_8h.html#a9f534e21a35c713a5a5b76780e662217">uEchoMessage</a> *msg)</td></tr>
-<tr class="separator:ad4aad8cb6b3563d28ae11a452573d854"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae7bf25508b95dca2deb9c37c5e72abdd"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="controller__listener_8c.html#ae7bf25508b95dca2deb9c37c5e72abdd">uecho_controller_handleinstancelist</a> (<a class="el" href="__controller_8h.html#aa71c5a22b0d52334ec5a7fb252417eb6">uEchoController</a> *ctrl, <a class="el" href="__message_8h.html#a9f534e21a35c713a5a5b76780e662217">uEchoMessage</a> *msg, <a class="el" href="structuEchoProperty.html">uEchoProperty</a> *prop)</td></tr>
+<tr class="separator:ae7bf25508b95dca2deb9c37c5e72abdd"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a3c6d8488b593e51e4c6a09062e121e99"><td class="memItemLeft" align="right" valign="top"><a class="el" href="typedef_8h.html#abb452686968e48b67397da5f97445f5b">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="controller__listener_8c.html#a3c6d8488b593e51e4c6a09062e121e99">uecho_controller_updateopcpropertydata</a> (<a class="el" href="__controller_8h.html#aa71c5a22b0d52334ec5a7fb252417eb6">uEchoController</a> *ctrl, <a class="el" href="__object_8h.html#a67bbad5eda4fbfa2623260fd9e61749b">uEchoObject</a> *obj, <a class="el" href="typedef_8h.html#a0c8186d9b9b7880309c27230bbb5e69d">byte</a> opc, <a class="el" href="structuEchoProperty.html">uEchoProperty</a> **ep)</td></tr>
 <tr class="separator:a3c6d8488b593e51e4c6a09062e121e99"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a6601e9ae9715ad607d520f0c981ca01e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="typedef_8h.html#abb452686968e48b67397da5f97445f5b">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="controller__listener_8c.html#a6601e9ae9715ad607d520f0c981ca01e">uecho_controller_updatenodebyresponsemessage</a> (<a class="el" href="__controller_8h.html#aa71c5a22b0d52334ec5a7fb252417eb6">uEchoController</a> *ctrl, <a class="el" href="__node_8h.html#a14965b41f91e1498af70d6a18b6e87fc">uEchoNode</a> *node, <a class="el" href="__message_8h.html#a9f534e21a35c713a5a5b76780e662217">uEchoMessage</a> *msg)</td></tr>
@@ -84,6 +84,48 @@ Functions</h2></td></tr>
 <tr class="separator:a83ad557437329c82361f1fdf325fd636"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <h2 class="groupheader">Function Documentation</h2>
+<a id="ae7bf25508b95dca2deb9c37c5e72abdd" name="ae7bf25508b95dca2deb9c37c5e72abdd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae7bf25508b95dca2deb9c37c5e72abdd">&#9670;&nbsp;</a></span>uecho_controller_handleinstancelist()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static void uecho_controller_handleinstancelist </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="__controller_8h.html#aa71c5a22b0d52334ec5a7fb252417eb6">uEchoController</a> *&#160;</td>
+          <td class="paramname"><em>ctrl</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="__message_8h.html#a9f534e21a35c713a5a5b76780e662217">uEchoMessage</a> *&#160;</td>
+          <td class="paramname"><em>msg</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structuEchoProperty.html">uEchoProperty</a> *&#160;</td>
+          <td class="paramname"><em>prop</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="a74db70cc17485018dc9029d12621719d" name="a74db70cc17485018dc9029d12621719d"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a74db70cc17485018dc9029d12621719d">&#9670;&nbsp;</a></span>uecho_controller_handlenodemessage()</h2>
 
@@ -126,34 +168,6 @@ Functions</h2></td></tr>
       <table class="memname">
         <tr>
           <td class="memname">void uecho_controller_handlepostresponse </td>
-          <td>(</td>
-          <td class="paramtype"><a class="el" href="__controller_8h.html#aa71c5a22b0d52334ec5a7fb252417eb6">uEchoController</a> *&#160;</td>
-          <td class="paramname"><em>ctrl</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="__message_8h.html#a9f534e21a35c713a5a5b76780e662217">uEchoMessage</a> *&#160;</td>
-          <td class="paramname"><em>msg</em>&#160;</td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>)</td>
-          <td></td><td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="ad4aad8cb6b3563d28ae11a452573d854" name="ad4aad8cb6b3563d28ae11a452573d854"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ad4aad8cb6b3563d28ae11a452573d854">&#9670;&nbsp;</a></span>uecho_controller_handlesearchmessage()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">void uecho_controller_handlesearchmessage </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="__controller_8h.html#aa71c5a22b0d52334ec5a7fb252417eb6">uEchoController</a> *&#160;</td>
           <td class="paramname"><em>ctrl</em>, </td>
