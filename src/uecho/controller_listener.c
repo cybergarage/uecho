@@ -14,13 +14,12 @@
 #include <uecho/profile.h>
 
 /****************************************
- * uecho_controller_handlesearchmessage
+ * uecho_controller_handleinstancelist
  ****************************************/
 
-void uecho_controller_handlesearchmessage(uEchoController* ctrl, uEchoMessage* msg)
+static void uecho_controller_handleinstancelist(uEchoController* ctrl, uEchoMessage* msg, uEchoProperty* prop)
 {
   uEchoNode* node;
-  uEchoProperty* prop;
   uEchoObjectCode objCode;
   byte* propData;
   size_t propSize;
@@ -31,7 +30,6 @@ void uecho_controller_handlesearchmessage(uEchoController* ctrl, uEchoMessage* m
 
   // Check message
 
-  prop = uecho_message_getpropertybycode(msg, uEchoNodeProfileClassSelfNodeInstanceListS);
   if (!prop)
     return;
 
@@ -233,8 +231,18 @@ void uecho_controller_servermessagelistener(uEchoController* ctrl, uEchoMessage*
   uecho_controller_handlepostresponse(ctrl, msg);
 
   if (uecho_message_issearchresponse(msg)) {
-    uecho_controller_handlesearchmessage(ctrl, msg);
+    uecho_controller_handleinstancelist(ctrl, msg, uecho_message_getpropertybycode(msg, uEchoNodeProfileClassSelfNodeInstanceListS));
     return;
+  }
+
+  // ECHONET Lite 4.3.1: nodes announce their instance list on startup
+  // and after an address change, without a preceding search.
+  if (uecho_message_getesv(msg) == uEchoEsvNotification
+      && uecho_message_getdestinationobjectcode(msg) == uEchoNodeProfileObject) {
+    uEchoProperty* instances = uecho_message_getpropertybycode(msg, uEchoNodeProfileClassInstanceListNotification);
+    const char* source = uecho_message_getsourceaddress(msg);
+    if (instances && source && *source && !uecho_node_isaddress(ctrl->node, source))
+      uecho_controller_handleinstancelist(ctrl, msg, instances);
   }
 
   if (uecho_node_hasobjectbycode(ctrl->node, uecho_message_getdestinationobjectcode(msg))) {
