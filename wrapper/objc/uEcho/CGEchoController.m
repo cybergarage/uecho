@@ -16,6 +16,8 @@
 #import "Private/CGEchoInternal.h"
 #import "Private/CGEchoTransport.h"
 
+#include <arpa/inet.h>
+#include <math.h>
 #include <stdatomic.h>
 #include <time.h>
 
@@ -99,6 +101,8 @@ typedef void (^CGEchoPendingResultHandler)(CGEchoFrame* _Nullable response, NSEr
 @property (nonatomic) CGEchoTID tid;
 @property (nonatomic) BOOL finished;
 @property (nonatomic, strong) NSMutableOrderedSet<NSString*>* seen;
+@property (nonatomic, strong, nullable) NSMutableDictionary<NSNumber*, NSString*>* targets;
+@property (nonatomic, strong, nullable) NSMutableDictionary<NSString*, CGEchoRemoteNode*>* targetedNodes;
 @property (nonatomic, strong, nullable) dispatch_source_t timer;
 @property (nonatomic, copy, nullable) void (^completion)(NSArray<CGEchoRemoteNode*>*, NSError* _Nullable);
 @end
@@ -178,6 +182,8 @@ typedef void (^CGEchoPendingResultHandler)(CGEchoFrame* _Nullable response, NSEr
   NSMutableDictionary<NSNumber*, CGEchoPendingRequest*>* pending;
   NSMutableArray<CGEchoDiscoverySession*>* discoveries;
   NSMutableDictionary<NSNumber*, NSNumber*>* retainedTIDs; // TID -> expiry (monotonic ns)
+  // Keep targeted replies scoped even after completion, until a TID is reused.
+  NSMutableIndexSet* targetedTIDs;
   CGEchoTID nextTID;
   NSMutableDictionary<NSNumber*, CGEchoObservationToken*>* observations;
   uint64_t nextObservationID;
@@ -211,6 +217,7 @@ typedef void (^CGEchoPendingResultHandler)(CGEchoFrame* _Nullable response, NSEr
   pending = [NSMutableDictionary dictionary];
   discoveries = [NSMutableArray array];
   retainedTIDs = [NSMutableDictionary dictionary];
+  targetedTIDs = [NSMutableIndexSet indexSet];
   nextTID = (CGEchoTID)arc4random_uniform(0x10000);
   observations = [NSMutableDictionary dictionary];
   nextObservationID = 1;
@@ -423,8 +430,10 @@ typedef void (^CGEchoPendingResultHandler)(CGEchoFrame* _Nullable response, NSEr
     [nodeOrder addObject:address];
   }
   node.lastSeen = [NSDate date];
-  for (CGEchoDiscoverySession* session in discoveries)
-    [session.seen addObject:address];
+  for (CGEchoDiscoverySession* session in discoveries) {
+    if (!session.targets)
+      [session.seen addObject:address];
+  }
   return node;
 }
 
@@ -477,10 +486,43 @@ typedef void (^CGEchoPendingResultHandler)(CGEchoFrame* _Nullable response, NSEr
 
 #pragma mark Frames
 
+// Return YES for frames using an issued targeted D6 TID, including invalid or
+// late replies, so they cannot fall through and become unsolicited discoveries.
+- (BOOL)handleTargetedDiscoveryReply:(CGEchoFrame*)frame
+{
+  if ((frame.ESV != CGEchoESVGetResponse && frame.ESV != CGEchoESVGetSNA)
+      || ![targetedTIDs containsIndex:frame.TID])
+    return NO;
+
+  for (CGEchoDiscoverySession* session in [discoveries copy]) {
+    NSString* target = session.targets[@(frame.TID)];
+    if (!target)
+      continue;
+    if (![frame.address isEqualToString:target] || [session.seen containsObject:target]
+        || frame.ESV != CGEchoESVGetResponse || frame.SEOJ != CGEchoNodeProfileEOJ
+        || frame.DEOJ != CGEchoControllerEOJ || frame.properties.count != 1
+        || frame.properties.firstObject.EPC != CGEchoEPCSelfNodeInstanceListS)
+      return YES;
+
+    NSData* edt = frame.properties.firstObject.data;
+    const uint8_t* bytes = edt.bytes;
+    if (edt.length < 1 || edt.length != 1 + 3 * (NSUInteger)bytes[0])
+      return YES;
+
+    [self applyInstanceList:edt fromAddress:target];
+    [session.seen addObject:target];
+    session.targetedNodes[target] = [self snapshotNode:nodeRecords[target]];
+    if (session.seen.count == session.targets.count)
+      [self finishDiscovery:session error:nil];
+    return YES;
+  }
+  return YES;
+}
+
 - (void)handleFrame:(CGEchoFrame*)frame
 {
   NSString* address = frame.address;
-  if (!address)
+  if (!address || [self handleTargetedDiscoveryReply:frame])
     return;
 
   nodeRecords[address].lastSeen = [NSDate date];
@@ -573,7 +615,7 @@ typedef void (^CGEchoPendingResultHandler)(CGEchoFrame* _Nullable response, NSEr
   if (pending[@(tid)])
     return YES;
   for (CGEchoDiscoverySession* session in discoveries) {
-    if (session.hasTID && session.tid == tid)
+    if ((session.hasTID && session.tid == tid) || session.targets[@(tid)])
       return YES;
   }
   NSNumber* expiry = retainedTIDs[@(tid)];
@@ -591,6 +633,7 @@ typedef void (^CGEchoPendingResultHandler)(CGEchoFrame* _Nullable response, NSEr
   for (NSUInteger n = 0; n < 0x10000; n++) {
     CGEchoTID candidate = nextTID++;
     if (![self isTIDInUse:candidate now:now]) {
+      [targetedTIDs removeIndex:candidate];
       *tid = candidate;
       return YES;
     }
@@ -901,6 +944,82 @@ typedef void (^CGEchoPendingResultHandler)(CGEchoFrame* _Nullable response, NSEr
 
 #pragma mark Discovery
 
+- (void)armDiscovery:(CGEchoDiscoverySession*)session timeout:(NSTimeInterval)window
+{
+  __weak CGEchoController* weakSelf = self;
+  __weak CGEchoDiscoverySession* weakSession = session;
+  session.timer = [self timerWithTimeout:window handler:^{
+    CGEchoDiscoverySession* strongSession = weakSession;
+    if (strongSession)
+      [weakSelf finishDiscovery:strongSession error:nil];
+  }];
+}
+
+- (id<CGEchoRequest>)discoverAtAddresses:(NSArray<NSString*>*)addresses timeout:(NSTimeInterval)timeout completion:(void (^)(NSArray<CGEchoRemoteNode*>*, NSError*))completion
+{
+  NSArray* requested = [addresses copy];
+  CGEchoDiscoverySession* session = [[CGEchoDiscoverySession alloc] init];
+  session.controller = self;
+  session.seen = [NSMutableOrderedSet orderedSet];
+  session.targets = [NSMutableDictionary dictionary];
+  session.targetedNodes = [NSMutableDictionary dictionary];
+  session.completion = completion;
+
+  dispatch_async(stateQueue, ^{
+    NSTimeInterval window = timeout <= 0 ? self.configuration.discoveryTimeout : timeout;
+    if (self.state != CGEchoControllerStateRunning) {
+      [self finishDiscovery:session error:CGEchoMakeError(CGEchoErrorNotRunning, @"The controller is not running", @{ CGEchoErrorOperationKey : @"discover" })];
+      return;
+    }
+    BOOL valid = isfinite(window) && 0.1 <= window && window <= 60 && 1 <= requested.count && requested.count <= 2;
+    NSMutableSet* unique = [NSMutableSet set];
+    for (id address in requested) {
+      if (!valid || ![address isKindOfClass:[NSString class]] || [unique containsObject:address]) {
+        valid = NO;
+        break;
+      }
+      const char* utf8 = [address UTF8String];
+      struct in_addr ipv4;
+      if (!utf8 || inet_pton(AF_INET, utf8, &ipv4) != 1 || ntohl(ipv4.s_addr) == INADDR_ANY || ntohl(ipv4.s_addr) >= 0xE0000000u) {
+        valid = NO;
+        break;
+      }
+      [unique addObject:address];
+    }
+    if (!valid) {
+      [self finishDiscovery:session error:CGEchoMakeError(CGEchoErrorInvalidArgument, @"Targeted discovery requires one or two distinct unicast IPv4 addresses and a valid timeout", @{ CGEchoErrorOperationKey : @"discover" })];
+      return;
+    }
+
+    [self->discoveries addObject:session];
+    NSError* firstError = nil;
+    for (NSString* address in requested) {
+      CGEchoTID tid;
+      if (![self allocateTID:&tid]) {
+        firstError = firstError ?: CGEchoMakeError(CGEchoErrorBusy, @"No transaction ID is available", @{ CGEchoErrorOperationKey : @"discover" });
+        break;
+      }
+      [self->targetedTIDs addIndex:tid];
+      CGEchoFrame* frame = [CGEchoFrame frameWithTID:tid SEOJ:CGEchoControllerEOJ DEOJ:CGEchoNodeProfileEOJ ESV:CGEchoESVGet properties:@[ [CGEchoFrameProperty propertyWithEPC:CGEchoEPCSelfNodeInstanceListS data:nil] ]];
+      NSError* error = nil;
+      if ([self->transport sendData:frame.rawData toAddress:address error:&error]) {
+        session.targets[@(tid)] = address;
+      }
+      else {
+        [self retainTID:tid];
+        firstError = firstError ?: CGEchoMakeError(CGEchoErrorTransportFailure, error.localizedDescription ?: @"Could not send the targeted search", @{ CGEchoErrorOperationKey : @"discover", CGEchoErrorTIDKey : @(tid) });
+      }
+    }
+    if (session.targets.count == 0) {
+      [self finishDiscovery:session error:firstError];
+      return;
+    }
+
+    [self armDiscovery:session timeout:window];
+  });
+  return session;
+}
+
 - (id<CGEchoRequest>)discoverWithTimeout:(NSTimeInterval)timeout completion:(void (^)(NSArray<CGEchoRemoteNode*>*, NSError*))completion
 {
   CGEchoDiscoverySession* session = [[CGEchoDiscoverySession alloc] init];
@@ -934,13 +1053,7 @@ typedef void (^CGEchoPendingResultHandler)(CGEchoFrame* _Nullable response, NSEr
       return;
     }
 
-    __weak CGEchoController* weakSelf = self;
-    __weak CGEchoDiscoverySession* weakSession = session;
-    session.timer = [self timerWithTimeout:window handler:^{
-      CGEchoDiscoverySession* strongSession = weakSession;
-      if (strongSession)
-        [weakSelf finishDiscovery:strongSession error:nil];
-    }];
+    [self armDiscovery:session timeout:window];
   });
   return session;
 }
@@ -958,11 +1071,21 @@ typedef void (^CGEchoPendingResultHandler)(CGEchoFrame* _Nullable response, NSEr
   if (session.hasTID)
     [self retainTID:session.tid];
 
+  for (NSNumber* tid in session.targets)
+    [self retainTID:tid.unsignedShortValue];
+
   NSMutableArray* nodes = [NSMutableArray array];
   for (NSString* address in session.seen) {
-    CGEchoNodeRecord* node = nodeRecords[address];
-    if (node)
-      [nodes addObject:[self snapshotNode:node]];
+    if (session.targets) {
+      CGEchoRemoteNode* node = session.targetedNodes[address];
+      if (!error && node)
+        [nodes addObject:node];
+    }
+    else {
+      CGEchoNodeRecord* node = nodeRecords[address];
+      if (node)
+        [nodes addObject:[self snapshotNode:node]];
+    }
   }
   void (^done)(NSArray*, NSError*) = session.completion;
   session.completion = nil;

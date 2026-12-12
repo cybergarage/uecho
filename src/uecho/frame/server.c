@@ -222,8 +222,11 @@ bool uecho_server_postresponse(uEchoServer* server, const char* addr, byte* msg,
   if (!server)
     return false;
 
-  if (uecho_udp_serverlist_sendto(server->udpServers, addr, msg, msgLen))
+  bool requireBoundRoute;
+  if (uecho_udp_serverlist_sendto(server->udpServers, addr, msg, msgLen, &requireBoundRoute))
     return true;
+  if (requireBoundRoute)
+    return false;
 
   return uecho_server_sendto(server, addr, uEchoUdpPort, msg, msgLen);
 }

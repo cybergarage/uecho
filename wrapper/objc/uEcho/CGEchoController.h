@@ -82,6 +82,16 @@ typedef NS_OPTIONS(NSUInteger, CGEchoWriteOptions) {
                               completion:(void (^)(NSArray<CGEchoRemoteNode*>* nodes, NSError* _Nullable error))completion
     NS_SWIFT_NAME(discover(timeout:completion:));
 
+/// Sends one read-only Get 0xD6 to each of one or two distinct, numeric unicast IPv4
+/// addresses. Use only previously observed peers on the same LAN; this does not probe
+/// an address range. Returns only matching successful instance lists in this request's
+/// window. Silent peers are omitted and an empty array is valid. The multicast registry
+/// continues to receive announcements independently.
+- (id<CGEchoRequest>)discoverAtAddresses:(NSArray<NSString*>*)addresses
+                                 timeout:(NSTimeInterval)timeout
+                              completion:(void (^)(NSArray<CGEchoRemoteNode*>* nodes, NSError* _Nullable error))completion
+    NS_SWIFT_NAME(discover(addresses:timeout:completion:));
+
 /// Removes a node from the registry. Its snapshots can no longer be used for requests.
 - (void)forgetNode:(CGEchoRemoteNode*)node NS_SWIFT_NAME(forget(_:));
 
