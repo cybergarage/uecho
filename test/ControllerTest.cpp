@@ -177,6 +177,78 @@ BOOST_AUTO_TEST_CASE(ControllerPostTimeoutAndInvalidInputs)
   uecho_controller_delete(controller);
 }
 
+BOOST_AUTO_TEST_CASE(ControllerDiscoversNodeFromInstanceListNotification)
+{
+  uEchoController* controller = uecho_controller_new();
+  BOOST_REQUIRE(controller);
+  uEchoMessage* announcement = uecho_message_new();
+  BOOST_REQUIRE(announcement);
+  uecho_message_setesv(announcement, uEchoEsvNotification);
+  uecho_message_setsourceobjectcode(announcement, uEchoNodeProfileObject);
+  uecho_message_setdestinationobjectcode(announcement, uEchoNodeProfileObject);
+  uecho_message_setsourceaddress(announcement, "192.0.2.1");
+  const std::array<byte, 7> instances = { 2, 0x0F, 0x20, 0x01, 0x02, 0x91, 0x01 };
+
+  // A malformed instance list and an unrelated object's D5 do not discover a node.
+  uecho_message_setproperty(announcement, uEchoNodeProfileClassInstanceListNotification, instances.data(), instances.size() - 1);
+  uecho_controller_servermessagelistener(controller, announcement);
+  BOOST_CHECK_EQUAL(uecho_controller_getnodecount(controller), 0);
+  uecho_message_setsourceobjectcode(announcement, 0x029101);
+  uecho_message_setproperty(announcement, uEchoNodeProfileClassInstanceListNotification, instances.data(), instances.size());
+  uecho_controller_servermessagelistener(controller, announcement);
+  BOOST_CHECK_EQUAL(uecho_controller_getnodecount(controller), 0);
+
+  uecho_message_setsourceobjectcode(announcement, uEchoNodeProfileObject);
+  uecho_message_setdestinationobjectcode(announcement, 0x029101);
+  uecho_controller_servermessagelistener(controller, announcement);
+  BOOST_CHECK_EQUAL(uecho_controller_getnodecount(controller), 0);
+  uecho_message_setdestinationobjectcode(announcement, uEchoNodeProfileObject);
+
+  uecho_node_setaddress(uecho_controller_getlocalnode(controller), "192.0.2.2");
+  uecho_message_setsourceaddress(announcement, "192.0.2.2");
+  uecho_controller_servermessagelistener(controller, announcement);
+  BOOST_CHECK_EQUAL(uecho_controller_getnodecount(controller), 0);
+
+  uecho_message_setsourceaddress(announcement, "192.0.2.1");
+  uecho_controller_servermessagelistener(controller, announcement);
+  uEchoNode* node = uecho_controller_getnodebyaddress(controller, "192.0.2.1");
+  BOOST_CHECK(node);
+  if (node) {
+    BOOST_CHECK(uecho_node_hasobjectbycode(node, 0x0F2001));
+    BOOST_CHECK(uecho_node_hasobjectbycode(node, 0x029101));
+    uecho_controller_servermessagelistener(controller, announcement);
+    BOOST_CHECK_EQUAL(uecho_controller_getnodecount(controller), 1);
+    BOOST_CHECK_EQUAL(uecho_node_getobjectcount(node), 3);
+  }
+  uecho_message_setsourceobjectcode(announcement, uEchoNodeProfileObjectReadOnly);
+  uecho_message_setsourceaddress(announcement, "192.0.2.3");
+  uecho_controller_servermessagelistener(controller, announcement);
+  BOOST_CHECK_EQUAL(uecho_controller_getnodecount(controller), 2);
+  uecho_message_delete(announcement);
+  uecho_controller_delete(controller);
+}
+
+BOOST_AUTO_TEST_CASE(ControllerDiscoveryKeepsKnownAndPrivateInstanceCodes)
+{
+  uEchoController* controller = uecho_controller_new();
+  BOOST_REQUIRE(controller);
+  uEchoMessage* response = uecho_message_search_new();
+  BOOST_REQUIRE(response);
+  uecho_message_setesv(response, uEchoEsvReadResponse);
+  uecho_message_setsourceaddress(response, "192.0.2.1");
+  const std::array<byte, 7> instances = { 2, 0x0F, 0x20, 0x01, 0x02, 0x91, 0x01 };
+  uecho_message_setproperty(response, uEchoNodeProfileClassSelfNodeInstanceListS, instances.data(), instances.size());
+  uecho_controller_servermessagelistener(controller, response);
+  uEchoNode* node = uecho_controller_getnodebyaddress(controller, "192.0.2.1");
+  BOOST_CHECK(node);
+  if (node) {
+    BOOST_CHECK(uecho_node_hasobjectbycode(node, 0x0F2001));
+    BOOST_CHECK(uecho_node_hasobjectbycode(node, 0x029101));
+  }
+  uecho_message_delete(response);
+  uecho_controller_delete(controller);
+}
+
 BOOST_AUTO_TEST_CASE(ControllerDiscoveryLimits)
 {
   uEchoController* controller = uecho_controller_new();
