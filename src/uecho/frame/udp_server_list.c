@@ -175,18 +175,25 @@ bool uecho_udp_serverlist_isboundaddress(uEchoUdpServerList* servers, const char
  * uecho_udp_serverlist_sendto
  ****************************************/
 
-bool uecho_udp_serverlist_sendto(uEchoUdpServerList* servers, const char* addr, byte* msg, size_t msgLen)
+bool uecho_udp_serverlist_sendto(uEchoUdpServerList* servers, const char* addr, byte* msg, size_t msgLen, bool* requireBoundRoute)
 {
-  uEchoUdpServer* server;
-  uEchoSocket* sock;
-  size_t sentByteCnt;
+  *requireBoundRoute = false;
+  uEchoUdpServer* first = uecho_udp_serverlist_gets(servers);
+  if (!first)
+    return false;
 
-  for (server = uecho_udp_serverlist_gets(servers); server; server = uecho_udp_server_next(server)) {
-    sock = uecho_udp_getsocket(server);
-    if (!sock)
+  char local[UECHO_NET_IPV4_ADDRSTRING_MAXSIZE];
+  bool found = uecho_socket_getipv4routesource(addr, uEchoUdpPort, local, sizeof(local), requireBoundRoute);
+  // An IPv4 peer of a running controller must use its route's bound UDP 3610
+  // socket, or replies may be sent to the wrong interface/port.
+  if (*requireBoundRoute && !found)
+    return false;
+
+  for (uEchoUdpServer* server = first; server; server = uecho_udp_server_next(server)) {
+    uEchoSocket* sock = uecho_udp_getsocket(server);
+    if (!sock || !uecho_socket_isbound(sock) || (found && !uecho_socket_isboundaddress(sock, local)))
       continue;
-    sentByteCnt = uecho_socket_sendto(sock, addr, uEchoUdpPort, msg, msgLen);
-    return (msgLen == sentByteCnt) ? true : false;
+    return msgLen == uecho_socket_sendto(sock, addr, uEchoUdpPort, msg, msgLen);
   }
 
   return false;

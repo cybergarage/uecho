@@ -293,6 +293,101 @@ static NSData* Byte1(uint8_t b)
   XCTAssertEqual(self.updatedCount, 0u);
 }
 
+- (void)testTargetedDiscoveryAcceptsOnlyMatchingCurrentInstanceLists
+{
+  self.transport.responder = nil;
+  [self start];
+  NSString* second = @"192.0.2.20";
+  NSString* unrelated = @"192.0.2.30";
+  XCTestExpectation* done = [self expectationWithDescription:@"targeted discovery"];
+  __block NSArray<CGEchoRemoteNode*>* discovered = nil;
+  [self.controller discoverAtAddresses:@[ DeviceAddress, second ] timeout:1 completion:^(NSArray<CGEchoRemoteNode*>* nodes, NSError* error) {
+    XCTAssertNil(error);
+    discovered = nodes;
+    [done fulfill];
+  }];
+  [self settle:0.1];
+
+  XCTAssertEqualObjects(self.transport.sentAddresses, (@[ DeviceAddress, second ]));
+  NSArray<CGEchoFrame*>* sent = self.transport.sentFrames;
+  XCTAssertEqual(sent.count, 2u);
+  if (sent.count != 2)
+    return;
+  CGEchoFrame* first = sent[0];
+  CGEchoFrame* next = sent[1];
+  XCTAssertNotEqual(first.TID, next.TID);
+  for (CGEchoFrame* request in sent) {
+    XCTAssertEqual(request.ESV, CGEchoESVGet);
+    XCTAssertEqual(request.DEOJ, CGEchoNodeProfileEOJ);
+    XCTAssertEqual(request.properties.firstObject.EPC, CGEchoEPCSelfNodeInstanceListS);
+  }
+  CGEchoFrame* valid = CGEchoTestReply(first, CGEchoESVGetResponse, CGEchoEPCSelfNodeInstanceListS, CGEchoTestInstanceList(@[ @(LightEOJ) ]));
+  [self.transport injectFrame:valid fromAddress:unrelated]; // right TID, wrong peer
+  [self.transport injectFrame:valid fromAddress:second];    // right peer list, wrong TID for it
+  [self.transport injectFrame:CGEchoTestReply(first, CGEchoESVGetResponse, CGEchoEPCSelfNodeInstanceListS, Byte1(1)) fromAddress:DeviceAddress];
+  [self.transport injectFrame:CGEchoTestReply(first, CGEchoESVGetSNA, CGEchoEPCSelfNodeInstanceListS, nil) fromAddress:DeviceAddress];
+  [self.transport injectFrame:valid fromAddress:DeviceAddress];
+  [self.transport injectFrame:CGEchoTestReply(first, CGEchoESVGetResponse, CGEchoEPCSelfNodeInstanceListS, CGEchoTestInstanceList(@[ @(AirconEOJ) ])) fromAddress:DeviceAddress];
+  [self.transport injectFrame:CGEchoTestReply(next, CGEchoESVGetResponse, CGEchoEPCSelfNodeInstanceListS, CGEchoTestInstanceList(@[ @(AirconEOJ) ])) fromAddress:second];
+  [self waitForExpectations:@[ done ] timeout:3];
+  XCTAssertEqualObjects([discovered valueForKey:@"address"], (@[ DeviceAddress, second ]));
+  XCTAssertEqual(discovered.firstObject.objects.firstObject.EOJ, LightEOJ);
+  XCTAssertEqual(self.controller.nodes.count, 2u);
+
+  [self.transport injectFrame:CGEchoTestReply(first, CGEchoESVGetResponse, CGEchoEPCSelfNodeInstanceListS, CGEchoTestInstanceList(@[ @(AirconEOJ) ])) fromAddress:DeviceAddress];
+  [self settle:0.1];
+  XCTAssertEqual(self.controller.nodes.firstObject.objects.firstObject.EOJ, LightEOJ);
+}
+
+- (void)testTargetedDiscoveryOmitsUnsolicitedAndSilentPeers
+{
+  self.transport.responder = nil;
+  [self start];
+  XCTestExpectation* done = [self expectationWithDescription:@"targeted discovery timed out"];
+  [self.controller discoverAtAddresses:@[ DeviceAddress ] timeout:0.3 completion:^(NSArray<CGEchoRemoteNode*>* nodes, NSError* error) {
+    XCTAssertNil(error);
+    XCTAssertEqual(nodes.count, 0u);
+    [done fulfill];
+  }];
+  [self settle:0.1];
+  CGEchoFrame* first = self.transport.sentFrames.firstObject;
+  CGEchoFrame* notification = [CGEchoFrame frameWithTID:first.TID SEOJ:CGEchoNodeProfileEOJ DEOJ:CGEchoNodeProfileEOJ ESV:CGEchoESVInf properties:@[ [CGEchoFrameProperty propertyWithEPC:CGEchoEPCInstanceListNotification data:CGEchoTestInstanceList(@[ @(LightEOJ) ])] ]];
+  [self.transport injectFrame:notification fromAddress:DeviceAddress];
+  [self waitForExpectations:@[ done ] timeout:3];
+  XCTAssertEqual(self.controller.nodes.count, 1u); // Announcement accepted independently.
+  [self.transport injectFrame:CGEchoTestReply(first, CGEchoESVGetResponse, CGEchoEPCSelfNodeInstanceListS, CGEchoTestInstanceList(@[ @(AirconEOJ) ])) fromAddress:DeviceAddress];
+  [self settle:0.1];
+  XCTAssertEqual(self.controller.nodes.firstObject.objects.firstObject.EOJ, LightEOJ);
+}
+
+- (void)testTargetedDiscoveryValidatesAddressesAndCancels
+{
+  self.transport.responder = nil;
+  [self start];
+  for (NSArray<NSString*>* invalid in @[ @[], @[ @"224.0.23.0" ], @[ @"::1" ], @[ DeviceAddress, DeviceAddress ], @[ DeviceAddress, @"192.0.2.20", @"192.0.2.30" ] ]) {
+    XCTestExpectation* rejected = [self expectationWithDescription:@"invalid targets"];
+    [self.controller discoverAtAddresses:invalid timeout:0.3 completion:^(NSArray<CGEchoRemoteNode*>* nodes, NSError* error) {
+      XCTAssertEqual(error.code, CGEchoErrorInvalidArgument);
+      XCTAssertEqual(nodes.count, 0u);
+      [rejected fulfill];
+    }];
+    [self waitForExpectations:@[ rejected ] timeout:3];
+  }
+  XCTAssertEqual(self.transport.sentFrames.count, 0u);
+  XCTestExpectation* cancelled = [self expectationWithDescription:@"cancelled"];
+  id<CGEchoRequest> request = [self.controller discoverAtAddresses:@[ DeviceAddress ] timeout:1 completion:^(NSArray<CGEchoRemoteNode*>* nodes, NSError* error) {
+    XCTAssertEqual(error.code, CGEchoErrorCancelled);
+    XCTAssertEqual(nodes.count, 0u);
+    [cancelled fulfill];
+  }];
+  [request cancel];
+  [self waitForExpectations:@[ cancelled ] timeout:3];
+  CGEchoFrame* first = self.transport.sentFrames.firstObject;
+  [self.transport injectFrame:CGEchoTestReply(first, CGEchoESVGetResponse, CGEchoEPCSelfNodeInstanceListS, CGEchoTestInstanceList(@[ @(AirconEOJ) ])) fromAddress:DeviceAddress];
+  [self settle:0.1];
+  XCTAssertEqual(self.controller.nodes.count, 0u);
+}
+
 - (void)testDiscoveryWithNoDevicesIsEmptyNotError
 {
   self.device.respondToSearch = NO;

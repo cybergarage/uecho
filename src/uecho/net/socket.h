@@ -166,6 +166,7 @@ bool uecho_socket_datagram_packet_clear(uEchoDatagramPacket* dgmPkt);
 bool uecho_socket_datagram_packet_copy(uEchoDatagramPacket* dstDgmPkt, uEchoDatagramPacket* srcDgmPkt);
 
 bool uecho_socket_resolveaddress(const char* address, char* host, size_t hostSize);
+bool uecho_socket_getipv4routesource(const char* address, int port, char* host, size_t hostSize, bool* isUnicastIPv4);
 
 /****************************************
  * Function (SSLSocket)

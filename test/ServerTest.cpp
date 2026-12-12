@@ -11,6 +11,7 @@
 #include <boost/test/unit_test.hpp>
 #include <uecho/frame/server.h>
 #include <uecho/net/interface.h>
+#include <uecho/const.h>
 
 BOOST_AUTO_TEST_CASE(ServerTest)
 {
@@ -100,4 +101,41 @@ BOOST_AUTO_TEST_CASE(McastServerListTest)
   BOOST_REQUIRE(uecho_mcast_serverlist_stop(servers));
 
   uecho_mcast_serverlist_delete(servers);
+}
+
+BOOST_AUTO_TEST_CASE(UdpServerListUsesRouteBoundSourcePort)
+{
+  uEchoUdpServerList* servers = uecho_udp_serverlist_new();
+  BOOST_REQUIRE(servers);
+  byte payload[] = { 0x5A };
+  bool requireBoundRoute = true;
+  BOOST_CHECK(!uecho_udp_serverlist_sendto(servers, UECHO_NET_IPV4_LOOPBACK, payload, sizeof(payload), &requireBoundRoute));
+  BOOST_CHECK(!requireBoundRoute); // Legacy fallback still applies without a UDP server.
+
+  uEchoUdpServer* other = uecho_udp_server_new();
+  BOOST_REQUIRE(other);
+  other->socket = uecho_socket_dgram_new();
+  BOOST_REQUIRE(other->socket);
+  // This synthetic list entry has unrelated metadata and has no route socket.
+  uecho_socket_setaddress(other->socket, "192.0.2.1");
+  uecho_udp_serverlist_add(servers, other);
+  BOOST_CHECK(!uecho_udp_serverlist_sendto(servers, UECHO_NET_IPV4_LOOPBACK, payload, sizeof(payload), &requireBoundRoute));
+  BOOST_CHECK(requireBoundRoute); // Never fall back to an ephemeral port here.
+
+  uEchoUdpServer* routed = uecho_udp_server_new();
+  BOOST_REQUIRE(routed);
+  BOOST_REQUIRE(uecho_udp_server_open(routed, UECHO_NET_IPV4_LOOPBACK));
+  uecho_udp_serverlist_add(servers, routed);
+  BOOST_REQUIRE(uecho_socket_settimeout(routed->socket, 1));
+  BOOST_REQUIRE(uecho_udp_serverlist_sendto(servers, UECHO_NET_IPV4_LOOPBACK, payload, sizeof(payload), &requireBoundRoute));
+  BOOST_CHECK(requireBoundRoute);
+
+  uEchoDatagramPacket* packet = uecho_socket_datagram_packet_new();
+  BOOST_REQUIRE(packet);
+  BOOST_REQUIRE_EQUAL(uecho_socket_recv(routed->socket, packet), sizeof(payload));
+  BOOST_CHECK_EQUAL(uecho_socket_datagram_packet_getremoteport(packet), uEchoUdpPort);
+  BOOST_CHECK_EQUAL(uecho_socket_datagram_packet_getremoteaddress(packet), UECHO_NET_IPV4_LOOPBACK);
+  BOOST_CHECK_EQUAL(uecho_socket_datagram_packet_getdata(packet)[0], payload[0]);
+  uecho_socket_datagram_packet_delete(packet);
+  uecho_udp_serverlist_delete(servers);
 }

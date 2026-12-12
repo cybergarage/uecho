@@ -67,6 +67,43 @@ bool uecho_socket_resolveaddress(const char* address, char* host, size_t hostSiz
   return result == 0;
 }
 
+// A UDP connect chooses a source address without sending a datagram.
+bool uecho_socket_getipv4routesource(const char* address, int port, char* host, size_t hostSize, bool* isUnicastIPv4)
+{
+  struct sockaddr_in remote = { 0 };
+  struct sockaddr_in local = { 0 };
+  socklen_t localLen = sizeof(local);
+  *isUnicastIPv4 = false;
+  if (!address || inet_pton(AF_INET, address, &remote.sin_addr) != 1)
+    return false;
+  uint32_t ipv4 = ntohl(remote.sin_addr.s_addr);
+  if (ipv4 == INADDR_ANY || ipv4 >= 0xE0000000u)
+    return false;
+  *isUnicastIPv4 = true;
+#if defined(__APPLE__)
+  remote.sin_len = sizeof(remote);
+#endif
+  remote.sin_family = AF_INET;
+  remote.sin_port = htons(port);
+  SOCKET fd = socket(AF_INET, SOCK_DGRAM, IPPROTO_UDP);
+#if defined(WIN32)
+  if (fd == INVALID_SOCKET)
+#else
+  if (fd < 0)
+#endif
+    return false;
+  bool found = connect(fd, (struct sockaddr*)&remote, sizeof(remote)) == 0
+      && getsockname(fd, (struct sockaddr*)&local, &localLen) == 0
+      && local.sin_family == AF_INET && local.sin_addr.s_addr != htonl(INADDR_ANY)
+      && inet_ntop(AF_INET, &local.sin_addr, host, (socklen_t)hostSize);
+#if defined(WIN32)
+  closesocket(fd);
+#else
+  close(fd);
+#endif
+  return found;
+}
+
 /****************************************
  *
  * Socket
