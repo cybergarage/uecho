@@ -346,9 +346,26 @@ void* uecho_controller_getuserdata(uEchoController* ctrl)
 
 bool uecho_controller_announcemessage(uEchoController* ctrl, uEchoMessage* msg)
 {
-  if (!ctrl || !msg)
+  if (!ctrl || !ctrl->node || !msg)
     return false;
-  return uecho_node_announcemessage(ctrl->node, msg);
+
+  if (!uecho_message_issearchrequest(msg) || uecho_message_getdestinationobjectcode(msg) != uEchoNodeProfileObject)
+    return uecho_node_announcemessage(ctrl->node, msg);
+
+  uEchoObject* profile = uecho_node_getnodeprofileclassobject(ctrl->node);
+  if (!profile)
+    return false;
+
+  uEchoTID tid = uecho_node_getnexttid(ctrl->node);
+  uecho_message_settid(msg, tid);
+  uecho_message_setsourceobjectcode(msg, uecho_object_getcode(profile));
+
+  // Register before sending: a looped response can arrive immediately.
+  uecho_mutex_lock(ctrl->nodesMutex);
+  ctrl->recentDiscoveryTids[ctrl->nextDiscoveryTid] = tid;
+  ctrl->nextDiscoveryTid = (ctrl->nextDiscoveryTid + 1) % UECHO_CONTROLLER_RECENT_SEARCH_TIDS;
+  uecho_mutex_unlock(ctrl->nodesMutex);
+  return uecho_node_announcemessagebytes(ctrl->node, uecho_message_getbytes(msg), uecho_message_size(msg));
 }
 
 /****************************************
