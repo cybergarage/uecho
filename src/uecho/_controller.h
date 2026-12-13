@@ -28,6 +28,8 @@ extern "C" {
 #define UECHO_CONTROLLER_MAX_OBJECTS_PER_NODE 256
 #endif
 
+#define UECHO_CONTROLLER_RECENT_SEARCH_TIDS 4
+
 /****************************************
  * Constant
  ****************************************/
@@ -46,6 +48,9 @@ typedef struct UEchoController {
   uEchoCond* cond;
   uEchoNode* node;
   uEchoNodeList* nodes;
+  /* Recent node-profile D6 discovery TIDs, guarded by nodesMutex. */
+  uEchoTID recentDiscoveryTids[UECHO_CONTROLLER_RECENT_SEARCH_TIDS];
+  size_t nextDiscoveryTid;
   void (*msgListener)(struct UEchoController*, uEchoMessage*); /* uEchoControllerMessageListener */
   void (*nodeListener)(struct UEchoController*, uEchoNode*, uEchoNodeStatus, uEchoMessage*); /* uEchoControllerNodeListener */
   uEchoOption option;

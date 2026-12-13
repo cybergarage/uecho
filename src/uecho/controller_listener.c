@@ -13,6 +13,28 @@
 #include <uecho/misc.h>
 #include <uecho/profile.h>
 
+// Called under nodesMutex. Distinguish our empty profile echo from a
+// co-located emulator announcing equipment, and from genuine remote replies.
+static bool uecho_controller_isemptydiscoveryecho(uEchoController* ctrl, uEchoMessage* msg, uEchoProperty* prop)
+{
+  if (uecho_message_getesv(msg) != uEchoEsvReadResponse
+      || uecho_message_getsourceobjectcode(msg) != uEchoNodeProfileObject
+      || uecho_message_getdestinationobjectcode(msg) != uEchoNodeProfileObject
+      || uecho_property_getcode(prop) != uEchoNodeProfileClassSelfNodeInstanceListS
+      || uecho_property_getdatasize(prop) != 1 || uecho_property_getdata(prop)[0] != 0
+      || !uecho_node_isaddress(ctrl->node, uecho_message_getsourceaddress(msg)))
+    return false;
+
+  uEchoTID tid = uecho_message_gettid(msg);
+  if (tid == 0)
+    return false;
+  for (size_t i = 0; i < UECHO_CONTROLLER_RECENT_SEARCH_TIDS; i++) {
+    if (ctrl->recentDiscoveryTids[i] == tid)
+      return true;
+  }
+  return false;
+}
+
 /****************************************
  * uecho_controller_handleinstancelist
  ****************************************/
@@ -47,6 +69,10 @@ static void uecho_controller_handleinstancelist(uEchoController* ctrl, uEchoMess
     return;
 
   uecho_mutex_lock(ctrl->nodesMutex);
+  if (uecho_controller_isemptydiscoveryecho(ctrl, msg, prop)) {
+    uecho_mutex_unlock(ctrl->nodesMutex);
+    return;
+  }
   nodeAdded = false;
   node = uecho_controller_getnodebyaddress(ctrl, msgAddr);
   if (!node) {

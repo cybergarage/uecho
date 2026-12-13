@@ -249,6 +249,47 @@ BOOST_AUTO_TEST_CASE(ControllerDiscoveryKeepsKnownAndPrivateInstanceCodes)
   uecho_controller_delete(controller);
 }
 
+BOOST_AUTO_TEST_CASE(ControllerDiscoveryOmitsOwnEmptyD6ButKeepsOtherNodes)
+{
+  uEchoController* controller = uecho_controller_new();
+  BOOST_REQUIRE(controller);
+  uEchoNode* local = uecho_controller_getlocalnode(controller);
+  const char* localAddress = "192.0.2.1";
+  const char* remoteAddress = "192.0.2.2";
+  uecho_node_setaddress(local, localAddress);
+  // The controller is not started; these only prepare discovery transactions.
+  BOOST_REQUIRE(uecho_controller_search(controller));
+  const uEchoTID firstSearch = uecho_node_getlasttid(local);
+  BOOST_REQUIRE(uecho_controller_search(controller));
+
+  uEchoMessage* reply = uecho_message_search_new();
+  BOOST_REQUIRE(reply);
+  uecho_message_setesv(reply, uEchoEsvReadResponse);
+  uecho_message_settid(reply, firstSearch);
+  const byte empty = 0;
+  uecho_message_setproperty(reply, uEchoNodeProfileClassSelfNodeInstanceListS, &empty, 1);
+  uecho_message_setsourceaddress(reply, localAddress);
+  uecho_controller_servermessagelistener(controller, reply);
+  BOOST_CHECK_EQUAL(uecho_controller_getnodecount(controller), 0);
+
+  // Same-host emulators may legitimately answer with equipment EOJs.
+  const std::array<byte, 4> objects = { 1, 0x02, 0x91, 0x01 };
+  uecho_message_setproperty(reply, uEchoNodeProfileClassSelfNodeInstanceListS, objects.data(), objects.size());
+  uecho_controller_servermessagelistener(controller, reply);
+  uEchoNode* emulator = uecho_controller_getnodebyaddress(controller, localAddress);
+  BOOST_REQUIRE(emulator);
+  BOOST_CHECK(uecho_node_hasobjectbycode(emulator, 0x029101));
+
+  // A real remote empty profile is not a local echo.
+  uecho_message_setproperty(reply, uEchoNodeProfileClassSelfNodeInstanceListS, &empty, 1);
+  uecho_message_setsourceaddress(reply, remoteAddress);
+  uecho_controller_servermessagelistener(controller, reply);
+  BOOST_CHECK(uecho_controller_getnodebyaddress(controller, remoteAddress));
+  BOOST_CHECK_EQUAL(uecho_controller_getnodecount(controller), 2);
+  uecho_message_delete(reply);
+  uecho_controller_delete(controller);
+}
+
 BOOST_AUTO_TEST_CASE(ControllerDiscoveryLimits)
 {
   uEchoController* controller = uecho_controller_new();
