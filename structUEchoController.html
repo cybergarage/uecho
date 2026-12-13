@@ -79,6 +79,10 @@ Data Fields</h2></td></tr>
 <tr class="separator:a0be29fc07e61888434ca77c3e3a666a3"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a8b92caa5b3dfe9732200ba9233de491f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="__node_8h.html#ae06a427f9bffed1aa7e90de0853ac9a4">uEchoNodeList</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structUEchoController.html#a8b92caa5b3dfe9732200ba9233de491f">nodes</a></td></tr>
 <tr class="separator:a8b92caa5b3dfe9732200ba9233de491f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa3bb303a2df7f5a42955819d946ee6d1"><td class="memItemLeft" align="right" valign="top"><a class="el" href="include_2uecho_2message_8h.html#a143375877639247d76da805348f40462">uEchoTID</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structUEchoController.html#aa3bb303a2df7f5a42955819d946ee6d1">recentDiscoveryTids</a> [<a class="el" href="__controller_8h.html#ad2945b95c5362275c50b359fd38ee247">UECHO_CONTROLLER_RECENT_SEARCH_TIDS</a>]</td></tr>
+<tr class="separator:aa3bb303a2df7f5a42955819d946ee6d1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a20aead18222f7ef59ac5f1bd01114c31"><td class="memItemLeft" align="right" valign="top">size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structUEchoController.html#a20aead18222f7ef59ac5f1bd01114c31">nextDiscoveryTid</a></td></tr>
+<tr class="separator:a20aead18222f7ef59ac5f1bd01114c31"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:adc994c31877dae660754212d174d7acc"><td class="memItemLeft" align="right" valign="top">void(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structUEchoController.html#adc994c31877dae660754212d174d7acc">msgListener</a> )(struct <a class="el" href="structUEchoController.html">UEchoController</a> *, <a class="el" href="__message_8h.html#a9f534e21a35c713a5a5b76780e662217">uEchoMessage</a> *)</td></tr>
 <tr class="separator:adc994c31877dae660754212d174d7acc"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a0a9043a34c59af6c685f84fb4838addc"><td class="memItemLeft" align="right" valign="top">void(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structUEchoController.html#a0a9043a34c59af6c685f84fb4838addc">nodeListener</a> )(struct <a class="el" href="structUEchoController.html">UEchoController</a> *, <a class="el" href="__node_8h.html#a14965b41f91e1498af70d6a18b6e87fc">uEchoNode</a> *, <a class="el" href="node_8h.html#a1045a6488e762d515fb4122e7e8ff845">uEchoNodeStatus</a>, <a class="el" href="__message_8h.html#a9f534e21a35c713a5a5b76780e662217">uEchoMessage</a> *)</td></tr>
@@ -133,6 +137,20 @@ Data Fields</h2></td></tr>
       <table class="memname">
         <tr>
           <td class="memname"><a class="el" href="mutex_8h.html#a2f652fb59ceb9d06dedc013cd746ce3f">uEchoMutex</a>* UEchoController::mutex</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a20aead18222f7ef59ac5f1bd01114c31" name="a20aead18222f7ef59ac5f1bd01114c31"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a20aead18222f7ef59ac5f1bd01114c31">&#9670;&nbsp;</a></span>nextDiscoveryTid</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t UEchoController::nextDiscoveryTid</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -259,6 +277,20 @@ Data Fields</h2></td></tr>
       <table class="memname">
         <tr>
           <td class="memname">clock_t UEchoController::postResWaitClockTime</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aa3bb303a2df7f5a42955819d946ee6d1" name="aa3bb303a2df7f5a42955819d946ee6d1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa3bb303a2df7f5a42955819d946ee6d1">&#9670;&nbsp;</a></span>recentDiscoveryTids</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="include_2uecho_2message_8h.html#a143375877639247d76da805348f40462">uEchoTID</a> UEchoController::recentDiscoveryTids[<a class="el" href="__controller_8h.html#ad2945b95c5362275c50b359fd38ee247">UECHO_CONTROLLER_RECENT_SEARCH_TIDS</a>]</td>
         </tr>
       </table>
 </div><div class="memdoc">

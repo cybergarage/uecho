@@ -1,5 +1,9 @@
 var NAVTREEINDEX11 =
 {
+"structuEchoObjectPropertyObserver.html":[10,0,15],
+"structuEchoObjectPropertyObserver.html#a56a424844acf277b6fb5da2e1d627c76":[10,0,15,1],
+"structuEchoObjectPropertyObserver.html#a6a694537004f36d6ec29aa822a97ac07":[10,0,15,2],
+"structuEchoObjectPropertyObserver.html#a82abc68ee92f1303f198e48eaef96a4b":[10,0,15,0],
 "structuEchoObjectPropertyObserverManager.html":[10,0,16],
 "structuEchoObjectPropertyObserverManager.html#ab4eb3cff05c678fadfe0453051847566":[10,0,16,0],
 "structuEchoProperty.html":[10,0,17],
