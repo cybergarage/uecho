@@ -74,6 +74,12 @@ typedef NS_ENUM(NSInteger, CGEchoCapabilityState) {
 /// Type/size/enum/range/unit are present only where defined.
 /// nil when disabled or absent. This is metadata, not a generic EDT decoder.
 @property (nonatomic, readonly, copy, nullable) NSDictionary<NSString*, id>* valueSchema;
+/// Immutable scalar profile from the compiled codec, with separately declared bounds.
+/// Keys: status, kind, reason (unsupported only), declaringClass, provenance,
+/// and for supported codecs: size, signed, format, scale, unit when supplied,
+/// minimum/maximum when declared, wireMinimum/wireMaximum, and states.
+/// No step is inferred. A profile never authorizes device writes.
+@property (nonatomic, readonly, copy, nullable) NSDictionary<NSString*, id>* normalizedValueSchema;
 @end
 
 @interface CGEchoStandardClass : NSObject <NSCopying>
