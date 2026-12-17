@@ -157,11 +157,97 @@ static NSError* CGEchoMapError(NSString* reason)
 #import <uecho/std/_standard.h>
 
 @interface CGEchoStandardProperty ()
-- (instancetype)initWithDefinition:(const uEchoStdProperty*)definition;
+- (instancetype)initWithDefinition:(const uEchoStdProperty*)definition group:(uint8_t)group classCode:(uint8_t)classCode;
 @end
 
+#if defined(UECHO_DATABASE_VALUE_METADATA) && UECHO_DATABASE_VALUE_METADATA
+#if defined(UECHO_DATABASE_CODEC_METADATA) && UECHO_DATABASE_CODEC_METADATA
+// The generator already validated the executable codec. Follow the same narrow
+// local-ref rules here only to recover which numeric bounds the MRA authored.
+static NSDictionary* CGEchoDeclaredNumber(NSDictionary* schema, NSDictionary* definitions, NSUInteger budget)
+{
+  if (budget == 0 || ![schema isKindOfClass:NSDictionary.class])
+    return nil;
+  NSString* reference = schema[@"$ref"];
+  if ([reference isKindOfClass:NSString.class] && schema.count == 1 && [reference hasPrefix:@"#/definitions/"]) {
+    NSString* key = [reference substringFromIndex:[@"#/definitions/" length]];
+    key = [[key stringByReplacingOccurrencesOfString:@"~1" withString:@"/"] stringByReplacingOccurrencesOfString:@"~0" withString:@"~"];
+    return CGEchoDeclaredNumber(definitions[key], definitions, budget - 1);
+  }
+  if ([schema[@"type"] isEqual:@"number"])
+    return schema;
+  NSArray* alternatives = schema[@"oneOf"];
+  if (![alternatives isKindOfClass:NSArray.class])
+    return nil;
+  NSDictionary* result = nil;
+  for (NSDictionary* alternative in alternatives) {
+    NSDictionary* candidate = CGEchoDeclaredNumber(alternative, definitions, budget - 1);
+    if (candidate) {
+      if (result)
+        return nil;
+      result = candidate;
+    }
+  }
+  return result;
+}
+#endif
+
+static NSDictionary* CGEchoNormalizedValueSchema(NSDictionary* schema, const uEchoStdProperty* definition, uint8_t group, uint8_t classCode)
+{
+  NSMutableDictionary* result = [@{
+    @"status" : @"unsupported",
+    @"kind" : @"unknown",
+    @"declaringClass" : @(((uint16_t)group << 8) | classCode),
+    @"provenance" : [CGEchoStandardClass sourceDescription]
+  } mutableCopy];
+#if defined(UECHO_DATABASE_CODEC_METADATA) && UECHO_DATABASE_CODEC_METADATA
+  const uEchoValueConstraint* codec = definition->valueConstraint;
+  if (codec) {
+    result[@"status"] = @"supported";
+    result[@"kind"] = codec->hasNumber ? (codec->stateCount ? @"numberWithStates" : @"number") : @"state";
+    result[@"size"] = @(codec->size);
+    NSMutableArray* states = [NSMutableArray arrayWithCapacity:codec->stateCount];
+    for (size_t i = 0; i < codec->stateCount; i++) {
+      const uEchoValueStateEntry* state = &codec->states[i];
+      [states addObject:@{@"code" : @(state->code),
+        @"name" : @(state->name),
+        @"readOnly" : @(state->readOnly)}];
+    }
+    result[@"states"] = [states copy];
+    if (codec->hasNumber) {
+      result[@"signed"] = @(codec->isSigned);
+      result[@"scale"] = @(codec->multiple);
+      result[@"wireMinimum"] = @(codec->minimum);
+      result[@"wireMaximum"] = @(codec->maximum);
+      if (codec->unit)
+        result[@"unit"] = @(codec->unit);
+      NSDictionary* declared = CGEchoDeclaredNumber(schema, [CGEchoStandardClass valueDefinitions], 32);
+      for (NSString* key in @[ @"minimum", @"maximum", @"format" ]) {
+        if (declared[key])
+          result[key] = declared[key];
+      }
+    }
+    return [result copy];
+  }
+#endif
+  NSString* type = schema[@"type"];
+  if ([type isKindOfClass:NSString.class])
+    result[@"kind"] = type;
+  else if (schema[@"oneOf"])
+    result[@"kind"] = @"oneOf";
+  else if (schema[@"$ref"])
+    result[@"kind"] = @"reference";
+#if defined(UECHO_DATABASE_CODEC_METADATA) && UECHO_DATABASE_CODEC_METADATA
+  result[@"reason"] = ([type isEqual:@"object"] || [type isEqual:@"array"]) ? @"structuredValue" : @"unsupportedByScalarCodec";
+#else
+  result[@"reason"] = @"codecMetadataDisabled";
+#endif
+  return [result copy];
+}
+#endif
+
 @implementation CGEchoStandardProperty
-- (instancetype)initWithDefinition:(const uEchoStdProperty*)definition
+- (instancetype)initWithDefinition:(const uEchoStdProperty*)definition group:(uint8_t)group classCode:(uint8_t)classCode
 {
   if ((self = [super init]) == nil)
     return nil;
@@ -172,8 +258,10 @@ static NSError* CGEchoMapError(NSString* reason)
   if (definition->valueSchema) {
     NSData* data = [[NSString stringWithUTF8String:definition->valueSchema] dataUsingEncoding:NSUTF8StringEncoding];
     id schema = [NSJSONSerialization JSONObjectWithData:data options:0 error:nil];
-    if ([schema isKindOfClass:NSDictionary.class])
+    if ([schema isKindOfClass:NSDictionary.class]) {
       _valueSchema = schema;
+      _normalizedValueSchema = CGEchoNormalizedValueSchema(schema, definition, group, classCode);
+    }
   }
 #endif
   return self;
@@ -217,7 +305,7 @@ static NSError* CGEchoMapError(NSString* reason)
     for (size_t index = 0; index < object->propCnt; index++) {
       NSNumber* key = @(object->props[index].code);
       if (!properties[key])
-        properties[key] = [[CGEchoStandardProperty alloc] initWithDefinition:&object->props[index]];
+        properties[key] = [[CGEchoStandardProperty alloc] initWithDefinition:&object->props[index] group:object->grpCode classCode:object->clsCode];
     }
   }
   _properties = [properties copy];

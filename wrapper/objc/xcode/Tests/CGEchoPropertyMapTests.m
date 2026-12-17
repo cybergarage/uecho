@@ -89,6 +89,49 @@ static NSData* Format2(NSIndexSet* epcs)
   XCTAssertNotNil(appliance.properties[@0x80]);
 }
 
+- (void)testNormalizedValueSchemasKeepAuthoredRangesAndUnsupportedShapes
+{
+  CGEchoStandardClass* ac = [CGEchoStandardClass classWithGroupCode:0x01 classCode:0x30];
+  if (![CGEchoStandardClass hasFullDatabase])
+    return;
+  NSDictionary* temperature = ac.properties[@0xB3].normalizedValueSchema;
+#if defined(UECHO_DATABASE_VALUE_METADATA) && UECHO_DATABASE_VALUE_METADATA
+#if defined(UECHO_DATABASE_CODEC_METADATA) && UECHO_DATABASE_CODEC_METADATA
+  XCTAssertEqualObjects(temperature[@"status"], @"supported");
+  XCTAssertEqualObjects(temperature[@"kind"], @"numberWithStates");
+  XCTAssertEqualObjects(temperature[@"declaringClass"], @0x0130);
+  XCTAssertEqualObjects(temperature[@"provenance"], [CGEchoStandardClass sourceDescription]);
+  XCTAssertEqualObjects(temperature[@"minimum"], @0);
+  XCTAssertEqualObjects(temperature[@"maximum"], @50);
+  XCTAssertEqualObjects(temperature[@"wireMaximum"], @50);
+  XCTAssertEqualObjects(temperature[@"format"], @"uint8");
+  XCTAssertEqualObjects(temperature[@"scale"], @1);
+  XCTAssertEqualObjects(temperature[@"unit"], @"Celsius");
+  XCTAssertNil(temperature[@"step"]);
+  NSArray* states = temperature[@"states"];
+  XCTAssertEqual(states.count, 1u);
+  XCTAssertEqualObjects([states firstObject], (@{ @"code" : @0xFD, @"name" : @"undefined", @"readOnly" : @YES }));
+  XCTAssertFalse([temperature isKindOfClass:NSMutableDictionary.class]);
+  XCTAssertFalse([states isKindOfClass:NSMutableArray.class]);
+
+  CGEchoStandardClass* light = [CGEchoStandardClass classWithGroupCode:0x02 classCode:0x90];
+  NSDictionary* brightness = light.properties[@0xB0].normalizedValueSchema;
+  XCTAssertEqualObjects(brightness[@"maximum"], @100);
+  XCTAssertEqualObjects(brightness[@"unit"], @"%");
+  XCTAssertEqualObjects(light.properties[@0xC0].normalizedValueSchema[@"reason"], @"structuredValue");
+  XCTAssertNotNil(light.properties[@0xC0].valueSchema[@"properties"]);
+  XCTAssertEqualObjects(ac.properties[@0xA0].normalizedValueSchema[@"status"], @"unsupported");
+  CGEchoStandardClass* meter = [CGEchoStandardClass classWithGroupCode:0x02 classCode:0x88];
+  XCTAssertEqualObjects(meter.properties[@0xE0].normalizedValueSchema[@"status"], @"unsupported");
+  XCTAssertNotNil(meter.properties[@0xE0].valueSchema[@"oneOf"]);
+#else
+  XCTAssertEqualObjects(temperature[@"reason"], @"codecMetadataDisabled");
+#endif
+#else
+  XCTAssertNil(temperature);
+#endif
+}
+
 - (void)testEssentialProfileValueMetadataMatchesBuildMode
 {
   CGEchoStandardProperty* property = [CGEchoStandardClass classWithGroupCode:0x0E classCode:0xF0].properties[@0x80];

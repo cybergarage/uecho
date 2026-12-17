@@ -211,5 +211,19 @@ reject missing/external/cyclic refs. Mac tests pass full (35 fixtures) and none
 Unsigned iPhone architecture framework/app builds and real Swift import also
 pass. No household device is contacted by these checks.
 
+For queryable metadata use \`property.normalizedValueSchema\`. It reports support
+for the generated scalar codec, not permission to send a command. Supported
+kinds are \`number\`, \`numberWithStates\` and \`state\`; the \`states\` array
+contains wire \`code\`, \`name\` and \`readOnly\`. Numeric \`minimum\` and
+\`maximum\` appear only when authored in the compiled MRA declaration, in
+unscaled wire units; \`wireMinimum\`/\`wireMaximum\` give the codec's accepted
+bounds. Convert with \`scale\`, not a UI step. \`declaringClass\` identifies
+the class that supplied the property (including superclass properties).
+Unsupported shapes retain their original \`valueSchema\` and report an
+unsupported status and reason; no generic composite, coefficient, level, or
+ambiguous alternative encoder is inferred. Property-level release intervals
+and transaction/atomic guarantees are not exported by the compiled tables.
+Always check device maps and apply your own operation policy.
+
 Scalar EDT conversion is now available through `CGEchoValue`; see
 [the C codec and HomeKit migration guide](edt-codec.md).
