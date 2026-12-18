@@ -350,7 +350,7 @@ my %property_ids;
 my @property_definitions;
 foreach my $code (@codes) {
   foreach my $prop (@{$classes{$code}{props}}) {
-    my $signature = JSON::PP->new->canonical->encode([@$prop{qw(epc attr name schema)}]);
+    my $signature = JSON::PP->new->canonical->encode([@$prop{qw(epc attr name schema name_ja short_name)}]);
     if (!exists $property_ids{$signature}) {
       $property_ids{$signature} = scalar @property_definitions;
       push @property_definitions, { prop => $prop, essential => 0 };

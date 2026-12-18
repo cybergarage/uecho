@@ -17,9 +17,11 @@
 #if defined(UECHO_DATABASE_VALUE_METADATA) && UECHO_DATABASE_VALUE_METADATA
 #define UECHO_STD_SCHEMA(value) value
 #define UECHO_STD_SCHEMA_FIELD(value) , value
+#define UECHO_STD_LABEL_FIELDS(ja, token) , ja, token
 #else
 #define UECHO_STD_SCHEMA(value) NULL
 #define UECHO_STD_SCHEMA_FIELD(value)
+#define UECHO_STD_LABEL_FIELDS(ja, token)
 #endif
 
 const char* const uecho_std_value_definitions = UECHO_STD_SCHEMA("{\"level\":{\"format\":\"uint8\",\"maximum\":100,\"minimum\":0,\"type\":\"number\",\"unit\":\"percent\"}}");
@@ -32,30 +34,36 @@ const char* const uecho_std_source_version = "mra";
 #define UECHO_STD_CODEC_FIELD(value)
 #endif
 
-#define UECHO_STD_PROPERTY_0000 { 0x80, uEchoPropertyAttrReadRequired | uEchoPropertyAttrWrite | uEchoPropertyAttrAnnoRequired, "Operation status" UECHO_STD_SCHEMA_FIELD(NULL) UECHO_STD_CODEC_FIELD(NULL) }
-#define UECHO_STD_PROPERTY_0001 { 0x82, uEchoPropertyAttrReadRequired | uEchoPropertyAttrAnno, "Standard version information" UECHO_STD_SCHEMA_FIELD(NULL) UECHO_STD_CODEC_FIELD(NULL) }
-#define UECHO_STD_PROPERTY_0002 { 0x81, uEchoPropertyAttrReadRequired | uEchoPropertyAttrWriteRequired | uEchoPropertyAttrAnnoRequired, "Installation location" UECHO_STD_SCHEMA_FIELD(NULL) UECHO_STD_CODEC_FIELD(NULL) }
-#define UECHO_STD_PROPERTY_0003 { 0x9D, uEchoPropertyAttrReadRequired | uEchoPropertyAttrAnno, "Status change announcement property map" UECHO_STD_SCHEMA_FIELD(NULL) UECHO_STD_CODEC_FIELD(NULL) }
-#define UECHO_STD_PROPERTY_0004 { 0x9E, uEchoPropertyAttrReadRequired | uEchoPropertyAttrAnno, "Set property map" UECHO_STD_SCHEMA_FIELD(NULL) UECHO_STD_CODEC_FIELD(NULL) }
-#define UECHO_STD_PROPERTY_0005 { 0x9F, uEchoPropertyAttrReadRequired | uEchoPropertyAttrAnno, "Get property map" UECHO_STD_SCHEMA_FIELD(NULL) UECHO_STD_CODEC_FIELD(NULL) }
+#define UECHO_STD_PROPERTY_0000 { 0x80, uEchoPropertyAttrReadRequired | uEchoPropertyAttrWrite | uEchoPropertyAttrAnnoRequired, "Operation status" UECHO_STD_SCHEMA_FIELD(NULL) UECHO_STD_CODEC_FIELD(NULL) UECHO_STD_LABEL_FIELDS("\345\213\225\344\275\234\347\212\266\346\205\213", NULL) }
+#define UECHO_STD_PROPERTY_0001 { 0x82, uEchoPropertyAttrReadRequired | uEchoPropertyAttrAnno, "Standard version information" UECHO_STD_SCHEMA_FIELD(NULL) UECHO_STD_CODEC_FIELD(NULL) UECHO_STD_LABEL_FIELDS("\350\246\217\346\240\274Version\346\203\205\345\240\261", NULL) }
+#define UECHO_STD_PROPERTY_0002 { 0x81, uEchoPropertyAttrReadRequired | uEchoPropertyAttrWriteRequired | uEchoPropertyAttrAnnoRequired, "Installation location" UECHO_STD_SCHEMA_FIELD(NULL) UECHO_STD_CODEC_FIELD(NULL) UECHO_STD_LABEL_FIELDS("\350\250\255\347\275\256\345\240\264\346\211\200", NULL) }
+#define UECHO_STD_PROPERTY_0003 { 0x9D, uEchoPropertyAttrReadRequired | uEchoPropertyAttrAnno, "Status change announcement property map" UECHO_STD_SCHEMA_FIELD(NULL) UECHO_STD_CODEC_FIELD(NULL) UECHO_STD_LABEL_FIELDS("\347\212\266\345\244\211\343\202\242\343\203\212\343\202\246\343\203\263\343\202\271\343\203\227\343\203\255\343\203\221\343\203\206\343\202\243\343\203\236\343\203\203\343\203\227", NULL) }
+#define UECHO_STD_PROPERTY_0004 { 0x9E, uEchoPropertyAttrReadRequired | uEchoPropertyAttrAnno, "Set property map" UECHO_STD_SCHEMA_FIELD(NULL) UECHO_STD_CODEC_FIELD(NULL) UECHO_STD_LABEL_FIELDS("Set\343\203\227\343\203\255\343\203\221\343\203\206\343\202\243\343\203\236\343\203\203\343\203\227", NULL) }
+#define UECHO_STD_PROPERTY_0005 { 0x9F, uEchoPropertyAttrReadRequired | uEchoPropertyAttrAnno, "Get property map" UECHO_STD_SCHEMA_FIELD(NULL) UECHO_STD_CODEC_FIELD(NULL) UECHO_STD_LABEL_FIELDS("Get\343\203\227\343\203\255\343\203\221\343\203\206\343\202\243\343\203\236\343\203\203\343\203\227", NULL) }
 #if !defined(UECHO_DATABASE_NONE)
-#define UECHO_STD_PROPERTY_0006 { 0xE0, uEchoPropertyAttrReadRequired | uEchoPropertyAttrAnno, "Measured temperature value" UECHO_STD_SCHEMA_FIELD(NULL) UECHO_STD_CODEC_FIELD(NULL) }
+#define UECHO_STD_PROPERTY_0006 { 0xE0, uEchoPropertyAttrReadRequired | uEchoPropertyAttrAnno, "Measured temperature value" UECHO_STD_SCHEMA_FIELD(NULL) UECHO_STD_CODEC_FIELD(NULL) UECHO_STD_LABEL_FIELDS("\346\270\251\345\272\246\350\250\210\346\270\254\345\200\244", NULL) }
 #endif
 #if !defined(UECHO_DATABASE_NONE)
-#define UECHO_STD_PROPERTY_0007 { 0xB3, uEchoPropertyAttrReadRequired | uEchoPropertyAttrWriteRequired | uEchoPropertyAttrAnno, "Set temperature value (\302\260C)" UECHO_STD_SCHEMA_FIELD(NULL) UECHO_STD_CODEC_FIELD(NULL) }
+#define UECHO_STD_PROPERTY_0007 { 0xB3, uEchoPropertyAttrReadRequired | uEchoPropertyAttrWriteRequired | uEchoPropertyAttrAnno, "Set temperature value (\302\260C)" UECHO_STD_SCHEMA_FIELD(NULL) UECHO_STD_CODEC_FIELD(NULL) UECHO_STD_LABEL_FIELDS("\346\270\251\345\272\246\350\250\255\345\256\232\345\200\244", NULL) }
 #endif
 #if !defined(UECHO_DATABASE_NONE)
-#define UECHO_STD_PROPERTY_0008 { 0xC0, uEchoPropertyAttrRead | uEchoPropertyAttrWrite | uEchoPropertyAttrAnno, "Name with \"quotes\", back\\slash and \077\077= trigraph" UECHO_STD_SCHEMA_FIELD(NULL) UECHO_STD_CODEC_FIELD(NULL) }
+#define UECHO_STD_PROPERTY_0008 { 0xC0, uEchoPropertyAttrRead | uEchoPropertyAttrWrite | uEchoPropertyAttrAnno, "Name with \"quotes\", back\\slash and \077\077= trigraph" UECHO_STD_SCHEMA_FIELD(NULL) UECHO_STD_CODEC_FIELD(NULL) UECHO_STD_LABEL_FIELDS("\345\220\215\345\211\215", NULL) }
 #endif
 #if !defined(UECHO_DATABASE_NONE)
-#define UECHO_STD_PROPERTY_0009 { 0x80, uEchoPropertyAttrReadRequired | uEchoPropertyAttrWriteRequired | uEchoPropertyAttrAnnoRequired, "Operation status" UECHO_STD_SCHEMA_FIELD(NULL) UECHO_STD_CODEC_FIELD(NULL) }
+#define UECHO_STD_PROPERTY_0009 { 0x80, uEchoPropertyAttrReadRequired | uEchoPropertyAttrWriteRequired | uEchoPropertyAttrAnnoRequired, "Operation status" UECHO_STD_SCHEMA_FIELD(NULL) UECHO_STD_CODEC_FIELD(NULL) UECHO_STD_LABEL_FIELDS("\345\213\225\344\275\234\347\212\266\346\205\213", NULL) }
 #endif
 #if !defined(UECHO_DATABASE_NONE)
-#define UECHO_STD_PROPERTY_0010 { 0xB0, uEchoPropertyAttrRead | uEchoPropertyAttrWrite | uEchoPropertyAttrAnno, "Light level Setting" UECHO_STD_SCHEMA_FIELD("{\"$ref\":\"#/definitions/level\",\"multipleOf\":2}") UECHO_STD_CODEC_FIELD(NULL) }
+#define UECHO_STD_PROPERTY_0010 { 0xB0, uEchoPropertyAttrRead | uEchoPropertyAttrWrite | uEchoPropertyAttrAnno, "Light level Setting" UECHO_STD_SCHEMA_FIELD("{\"$ref\":\"#/definitions/level\",\"multipleOf\":2}") UECHO_STD_CODEC_FIELD(NULL) UECHO_STD_LABEL_FIELDS("\347\205\247\345\272\246\343\203\254\343\203\231\343\203\253\350\250\255\345\256\232", "fixtureLightLevel") }
 #endif
-#define UECHO_STD_PROPERTY_0011 { 0x80, uEchoPropertyAttrReadRequired | uEchoPropertyAttrAnnoRequired, "Operation status" UECHO_STD_SCHEMA_FIELD(NULL) UECHO_STD_CODEC_FIELD(NULL) }
-#define UECHO_STD_PROPERTY_0012 { 0xD5, uEchoPropertyAttrAnnoRequired, "Instance list notification" UECHO_STD_SCHEMA_FIELD(NULL) UECHO_STD_CODEC_FIELD(NULL) }
-#define UECHO_STD_PROPERTY_0013 { 0xD6, uEchoPropertyAttrReadRequired | uEchoPropertyAttrAnno, "Self-node instance list S" UECHO_STD_SCHEMA_FIELD(NULL) UECHO_STD_CODEC_FIELD(NULL) }
+#if !defined(UECHO_DATABASE_NONE)
+#define UECHO_STD_PROPERTY_0011 { 0xB0, uEchoPropertyAttrRead | uEchoPropertyAttrWrite | uEchoPropertyAttrAnno, "Light level Setting" UECHO_STD_SCHEMA_FIELD("{\"$ref\":\"#/definitions/level\",\"multipleOf\":2}") UECHO_STD_CODEC_FIELD(NULL) UECHO_STD_LABEL_FIELDS("\347\205\247\345\272\246\343\203\254\343\203\231\343\203\253\350\250\255\345\256\232", "fixtureOtherLevel") }
+#endif
+#if !defined(UECHO_DATABASE_NONE)
+#define UECHO_STD_PROPERTY_0012 { 0xB0, uEchoPropertyAttrRead | uEchoPropertyAttrWrite | uEchoPropertyAttrAnno, "Light level Setting" UECHO_STD_SCHEMA_FIELD("{\"$ref\":\"#/definitions/level\",\"multipleOf\":2}") UECHO_STD_CODEC_FIELD(NULL) UECHO_STD_LABEL_FIELDS("\345\210\245\345\220\215\343\201\256\350\250\255\345\256\232", "fixtureLightLevel") }
+#endif
+#define UECHO_STD_PROPERTY_0013 { 0x80, uEchoPropertyAttrReadRequired | uEchoPropertyAttrAnnoRequired, "Operation status" UECHO_STD_SCHEMA_FIELD(NULL) UECHO_STD_CODEC_FIELD(NULL) UECHO_STD_LABEL_FIELDS("\345\213\225\344\275\234\347\212\266\346\205\213", NULL) }
+#define UECHO_STD_PROPERTY_0014 { 0xD5, uEchoPropertyAttrAnnoRequired, "Instance list notification" UECHO_STD_SCHEMA_FIELD(NULL) UECHO_STD_CODEC_FIELD(NULL) UECHO_STD_LABEL_FIELDS("\343\202\244\343\203\263\343\202\271\343\202\277\343\203\263\343\202\271\343\203\252\343\202\271\343\203\210\351\200\232\347\237\245", NULL) }
+#define UECHO_STD_PROPERTY_0015 { 0xD6, uEchoPropertyAttrReadRequired | uEchoPropertyAttrAnno, "Self-node instance list S" UECHO_STD_SCHEMA_FIELD(NULL) UECHO_STD_CODEC_FIELD(NULL) UECHO_STD_LABEL_FIELDS("\350\207\252\343\203\216\343\203\274\343\203\211\343\202\244\343\203\263\343\202\271\343\202\277\343\203\263\343\202\271\343\203\252\343\202\271\343\203\210S", NULL) }
 
 // Super class (0x0000)
 static const uEchoStdProperty uecho_std_props_0000[] = {
@@ -90,22 +98,38 @@ static const uEchoStdProperty uecho_std_props_0291[] = {
 };
 #endif
 
+#if !defined(UECHO_DATABASE_NONE)
+// Synthetic second lighting fixture (0x0292)
+static const uEchoStdProperty uecho_std_props_0292[] = {
+  UECHO_STD_PROPERTY_0011,
+};
+#endif
+
+#if !defined(UECHO_DATABASE_NONE)
+// Synthetic third lighting fixture (0x0293)
+static const uEchoStdProperty uecho_std_props_0293[] = {
+  UECHO_STD_PROPERTY_0012,
+};
+#endif
+
 // Node profile (0x0EF0)
 static const uEchoStdProperty uecho_std_props_0EF0[] = {
-  UECHO_STD_PROPERTY_0011,
-  UECHO_STD_PROPERTY_0012,
   UECHO_STD_PROPERTY_0013,
+  UECHO_STD_PROPERTY_0014,
+  UECHO_STD_PROPERTY_0015,
 };
 
 const uEchoStdObject uecho_std_objects[] = {
-  { 0x00, 0x00, "Super class", uecho_std_props_0000, sizeof(uecho_std_props_0000) / sizeof(uecho_std_props_0000[0]) },
+  { 0x00, 0x00, "Super class", uecho_std_props_0000, sizeof(uecho_std_props_0000) / sizeof(uecho_std_props_0000[0]) UECHO_STD_LABEL_FIELDS("\346\251\237\345\231\250\343\202\252\343\203\226\343\202\270\343\202\247\343\202\257\343\203\210\343\202\271\343\203\274\343\203\221\343\203\274\343\202\257\343\203\251\343\202\271", NULL) },
 #if !defined(UECHO_DATABASE_NONE)
-  { 0x00, 0x11, "Temperature sensor", uecho_std_props_0011, sizeof(uecho_std_props_0011) / sizeof(uecho_std_props_0011[0]) },
-  { 0x00, 0x12, "Humidity sensor", NULL, 0 },
-  { 0x01, 0x30, "Home air conditioner", uecho_std_props_0130, sizeof(uecho_std_props_0130) / sizeof(uecho_std_props_0130[0]) },
-  { 0x02, 0x91, "Mono functional lighting", uecho_std_props_0291, sizeof(uecho_std_props_0291) / sizeof(uecho_std_props_0291[0]) },
+  { 0x00, 0x11, "Temperature sensor", uecho_std_props_0011, sizeof(uecho_std_props_0011) / sizeof(uecho_std_props_0011[0]) UECHO_STD_LABEL_FIELDS("\346\270\251\345\272\246\343\202\273\343\203\263\343\202\265", NULL) },
+  { 0x00, 0x12, "Humidity sensor", NULL, 0 UECHO_STD_LABEL_FIELDS("\346\271\277\345\272\246\343\202\273\343\203\263\343\202\265", NULL) },
+  { 0x01, 0x30, "Home air conditioner", uecho_std_props_0130, sizeof(uecho_std_props_0130) / sizeof(uecho_std_props_0130[0]) UECHO_STD_LABEL_FIELDS("\345\256\266\345\272\255\347\224\250\343\202\250\343\202\242\343\202\263\343\203\263", NULL) },
+  { 0x02, 0x91, "Mono functional lighting", uecho_std_props_0291, sizeof(uecho_std_props_0291) / sizeof(uecho_std_props_0291[0]) UECHO_STD_LABEL_FIELDS("\345\215\230\346\251\237\350\203\275\347\205\247\346\230\216", NULL) },
+  { 0x02, 0x92, "Synthetic second lighting fixture", uecho_std_props_0292, sizeof(uecho_std_props_0292) / sizeof(uecho_std_props_0292[0]) UECHO_STD_LABEL_FIELDS(NULL, NULL) },
+  { 0x02, 0x93, "Synthetic third lighting fixture", uecho_std_props_0293, sizeof(uecho_std_props_0293) / sizeof(uecho_std_props_0293[0]) UECHO_STD_LABEL_FIELDS(NULL, NULL) },
 #endif
-  { 0x0E, 0xF0, "Node profile", uecho_std_props_0EF0, sizeof(uecho_std_props_0EF0) / sizeof(uecho_std_props_0EF0[0]) },
+  { 0x0E, 0xF0, "Node profile", uecho_std_props_0EF0, sizeof(uecho_std_props_0EF0) / sizeof(uecho_std_props_0EF0[0]) UECHO_STD_LABEL_FIELDS("\343\203\216\343\203\274\343\203\211\343\203\227\343\203\255\343\203\225\343\202\241\343\202\244\343\203\253", NULL) },
 };
 
 const size_t uecho_std_objectcount = sizeof(uecho_std_objects) / sizeof(uecho_std_objects[0]);

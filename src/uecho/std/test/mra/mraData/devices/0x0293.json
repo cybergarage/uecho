@@ -1,0 +1,25 @@
+{
+  "eoj": "0x0293",
+  "className": {
+    "en": "Synthetic third lighting fixture"
+  },
+  "elProperties": [
+    {
+      "epc": "0xB0",
+      "shortName": "fixtureLightLevel",
+      "propertyName": {
+        "ja": "別名の設定",
+        "en": "Light level Setting"
+      },
+      "accessRule": {
+        "get": "optional",
+        "set": "optional",
+        "inf": "optional"
+      },
+      "data": {
+        "$ref": "#/definitions/level",
+        "multipleOf": 2
+      }
+    }
+  ]
+}

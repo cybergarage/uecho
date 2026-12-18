@@ -107,17 +107,31 @@ int main(void) {
   assert(strstr(uecho_std_value_definitions, "level"));
 #if !defined(UECHO_DATABASE_NONE)
   int found = 0;
+  int found_other = 0;
+  int found_japanese = 0;
   for (size_t n = 0; n < uecho_std_objectcount; n++) {
     const uEchoStdObject* obj = &uecho_std_objects[n];
-    if (obj->grpCode != 2 || obj->clsCode != 0x91) continue;
+    if (obj->grpCode != 2 || (obj->clsCode != 0x91 && obj->clsCode != 0x92 && obj->clsCode != 0x93)) continue;
     for (size_t p = 0; p < obj->propCnt; p++) {
       if (obj->props[p].code != 0xB0) continue;
       assert(strstr(obj->props[p].valueSchema, "#/definitions/level"));
       assert(strstr(obj->props[p].valueSchema, "\"multipleOf\":2"));
-      found = 1;
+      if (obj->clsCode == 0x91) {
+        assert(strcmp(obj->props[p].nameJa, "照度レベル設定") == 0);
+        assert(strcmp(obj->props[p].shortName, "fixtureLightLevel") == 0);
+        found = 1;
+      } else if (obj->clsCode == 0x92) {
+        assert(strcmp(obj->props[p].nameJa, "照度レベル設定") == 0);
+        assert(strcmp(obj->props[p].shortName, "fixtureOtherLevel") == 0);
+        found_other = 1;
+      } else {
+        assert(strcmp(obj->props[p].nameJa, "別名の設定") == 0);
+        assert(strcmp(obj->props[p].shortName, "fixtureLightLevel") == 0);
+        found_japanese = 1;
+      }
     }
   }
-  assert(found);
+  assert(found && found_other && found_japanese);
 #endif
 #else
   assert(!uecho_std_value_definitions);
