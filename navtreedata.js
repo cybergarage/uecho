@@ -26,7 +26,7 @@ var NAVTREE =
 [
   [ "uEcho for C", "index.html", [
     [ "Overview", "index.html", [
-      [ "What is uEcho?", "index.html#autotoc_md74", null ]
+      [ "What is uEcho?", "index.html#autotoc_md75", null ]
     ] ],
     [ "Inside of uEcho Controller", "md_doc_controller_inside.html", [
       [ "Node Profile Object", "md_doc_controller_inside.html#autotoc_md1", null ],
@@ -116,15 +116,16 @@ var NAVTREE =
       [ "iOS apps", "md_doc_objc.html#autotoc_md69", null ],
       [ "SwiftUI sample", "md_doc_objc.html#autotoc_md70", null ],
       [ "Standard metadata (additive API)", "md_doc_objc.html#autotoc_md71", [
-        [ "Optional value schemas", "md_doc_objc.html#autotoc_md72", null ]
+        [ "Optional value schemas", "md_doc_objc.html#autotoc_md72", null ],
+        [ "Localized MRA names and exact state tokens", "md_doc_objc.html#autotoc_md73", null ]
       ] ]
     ] ],
     [ "Building and Installation", "md_doc_setup.html", [
-      [ "Homebrew (macOS, Linux)", "md_doc_setup.html#autotoc_md76", null ],
-      [ "Installing from Source", "md_doc_setup.html#autotoc_md77", [
-        [ "Standard object database", "md_doc_setup.html#autotoc_md78", null ]
+      [ "Homebrew (macOS, Linux)", "md_doc_setup.html#autotoc_md77", null ],
+      [ "Installing from Source", "md_doc_setup.html#autotoc_md78", [
+        [ "Standard object database", "md_doc_setup.html#autotoc_md79", null ]
       ] ],
-      [ "ESP32 (ESP-IDF)", "md_doc_setup.html#autotoc_md79", null ]
+      [ "ESP32 (ESP-IDF)", "md_doc_setup.html#autotoc_md80", null ]
     ] ],
     [ "Data Structures", "annotated.html", [
       [ "Data Structures", "annotated.html", "annotated_dup" ],
@@ -154,14 +155,14 @@ var NAVTREEINDEX =
 "controller_8c.html#a8afad51a5b193c55d9a333cc027494d6",
 "include_2uecho_2message_8h.html#aa0dab4cd226ff9c65de6c375fa785da5",
 "manufacturers_8c.html#a6e880bdfedf5208125c0c0900b43b9a5",
-"node_8c.html#a9dd81c9a693506d560218bc4b680031c",
-"objects__mra_8c.html#a0975240e15b657e9c9d4c77a3cadd2f0",
-"objects__mra_8c.html#a4ff0415648150651c8845a4d693e584b",
-"objects__mra_8c.html#a95bc7cba1ebadc93a08b15409fe14c95",
-"objects__mra_8c.html#adf2f9eb300adae69875d5662e2c05ab5",
-"server_8c.html#a6d6a12c2645f0914500ac2e45ba9adc4",
-"strings_8c.html#a0fa7258904016c9b1fe648cd4f8933f9",
-"structuEchoObjectPropertyObserver.html"
+"node_8c.html#a9a33514d05730e9222ec464927b3e7ba",
+"objects__mra_8c.html#a0954134258002118fedac0ae86df702e",
+"objects__mra_8c.html#a4e39b4cfb9f0dba0ed3337de31598819",
+"objects__mra_8c.html#a9463a012cfe3aa2243ecebc7afea2f70",
+"objects__mra_8c.html#ad8be85e48f99e8093babdba02ba6cf31",
+"property__list_8c.html#a14184c1d902f5e90bd5bc1c088c34432",
+"src_2uecho_2frame_2property_8h.html#a9e3827cb8b705929e0b822e73a95e386",
+"structUEchoUdpServer.html"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronisation';
