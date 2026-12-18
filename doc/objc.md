@@ -249,3 +249,22 @@ pure native state schema. They reject missing, ambiguous, read-only, and
 numeric-union special tokens. Decoded \`unit\`, number, raw bytes, and range
 continue to come from the existing native codec; these changes do not add a
 codec for complex shapes or authorize I/O.
+
+### Typed protocol metadata
+
+`CGEchoWellKnownEPC` includes the common location, standard version,
+identification, manufacturer, product, and production-number EPCs. These
+identify wire fields, not proof of remote support. `CGEchoStandardAccess`
+preserves optional and mandatory C flags independently; the convenience
+properties `declaresReadAccess`, `declaresWriteAccess`, and
+`declaresNotifyAccess` accept either bit for their direction. Use observed
+property maps and application policy separately.
+
+`CGEchoEOJClassCode` and `CGEchoEOJInstanceCode` extract fields;
+`CGEchoEOJIsConcrete` only validates the 24-bit/nonzero-instance envelope.
+It does not select a device role or claim an object is present. The local
+`CGEchoDecodeManufacturerCode` and `CGEchoDecodeDeviceStandardRelease`
+accept complete EDT bytes without I/O. The release helper is for the device
+superclass version field, not the node-profile version field. Installation
+location and identity bytes carry no assertion about a physical room or
+stable application identity.

@@ -11,6 +11,7 @@
 #ifndef _UECHO_OBJECT_H_
 #define _UECHO_OBJECT_H_
 
+#include <stdint.h>
 #include <uecho/manufacture.h>
 #include <uecho/message.h>
 #include <uecho/property.h>
@@ -40,6 +41,11 @@ enum {
  ****************************************/
 
 typedef int uEchoObjectCode;
+
+/* Fields of the low 24 EOJ bits; check concreteness separately. */
+uint16_t uecho_eoj_getclasscode(uint32_t eoj);
+byte uecho_eoj_getinstancecode(uint32_t eoj);
+bool uecho_eoj_isconcrete(uint32_t eoj);
 
 #if !defined(_UECHO_OBJECT_INTERNAL_H_)
 typedef void uEchoObject;
@@ -128,6 +134,8 @@ enum {
   uEchoManufactureCodeDefault = uEchoManufactureCodeTestMin,
 };
 
+/* Exact three-byte manufacturer EDT; leaves output untouched on failure. */
+bool uecho_decode_manufacturer_code(const byte* data, size_t size, uEchoManufactureCode* code);
 bool uecho_object_setmanufacturercode(uEchoObject* obj, uEchoManufactureCode code);
 uEchoManufactureCode uecho_object_getmanufacturercode(uEchoObject* obj);
 

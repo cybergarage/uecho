@@ -282,7 +282,34 @@ static NSDictionary* CGEchoNormalizedValueSchema(NSDictionary* schema, const uEc
 }
 #endif
 
+_Static_assert((int)CGEchoStandardAccessRead == (int)uEchoPropertyAttrRead, "access flag drift");
+_Static_assert((int)CGEchoStandardAccessWrite == (int)uEchoPropertyAttrWrite, "access flag drift");
+_Static_assert((int)CGEchoStandardAccessNotify == (int)uEchoPropertyAttrAnno, "access flag drift");
+_Static_assert((int)CGEchoStandardAccessReadRequired == (int)uEchoPropertyAttrReadRequired, "access flag drift");
+_Static_assert((int)CGEchoStandardAccessWriteRequired == (int)uEchoPropertyAttrWriteRequired, "access flag drift");
+_Static_assert((int)CGEchoStandardAccessNotifyRequired == (int)uEchoPropertyAttrAnnoRequired, "access flag drift");
+
 @implementation CGEchoStandardProperty
+
+- (CGEchoStandardAccess)standardAccess
+{
+  return (CGEchoStandardAccess)self.standardAttributes;
+}
+
+- (BOOL)declaresReadAccess
+{
+  return (self.standardAccess & (CGEchoStandardAccessRead | CGEchoStandardAccessReadRequired)) != 0;
+}
+
+- (BOOL)declaresWriteAccess
+{
+  return (self.standardAccess & (CGEchoStandardAccessWrite | CGEchoStandardAccessWriteRequired)) != 0;
+}
+
+- (BOOL)declaresNotifyAccess
+{
+  return (self.standardAccess & (CGEchoStandardAccessNotify | CGEchoStandardAccessNotifyRequired)) != 0;
+}
 - (NSString*)localizedNameForLanguage:(NSString*)language
 {
   NSString* code = CGEchoMetadataLanguage(language);
@@ -392,7 +419,7 @@ static NSDictionary* CGEchoNormalizedValueSchema(NSDictionary* schema, const uEc
     return [result copy];
   for (NSNumber* key in self.properties) {
     CGEchoStandardProperty* property = self.properties[key];
-    if ((property.standardAttributes & (uEchoPropertyAttrRead | uEchoPropertyAttrReadRequired)) && [map containsProperty:property.epc])
+    if (property.declaresReadAccess && [map containsProperty:property.epc])
       result[key] = property;
   }
   return [result copy];

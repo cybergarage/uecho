@@ -809,3 +809,18 @@ bool uecho_object_addmissingobjectproperties(uEchoObject* obj, uEchoObject* srcO
 
   return true;
 }
+
+uint16_t uecho_eoj_getclasscode(uint32_t eoj)
+{
+  return (uint16_t)(eoj >> 8);
+}
+
+byte uecho_eoj_getinstancecode(uint32_t eoj)
+{
+  return (byte)eoj;
+}
+
+bool uecho_eoj_isconcrete(uint32_t eoj)
+{
+  return eoj <= uEchoObjectCodeMax && uecho_eoj_getinstancecode(eoj) != 0;
+}

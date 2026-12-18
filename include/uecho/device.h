@@ -112,6 +112,8 @@ bool uecho_device_addmandatoryproperties(uEchoObject* obj);
 
 bool uecho_device_setoperatingstatus(uEchoObject* obj, bool stats);
 bool uecho_device_setinstallationlocation(uEchoObject* obj, byte location);
+/* Release byte of four-byte device superclass EPC 0x82, not a node-profile version. */
+char uecho_decode_device_standard_release(const byte* data, size_t size);
 bool uecho_device_setstandardversion(uEchoObject* obj, char ver);
 bool uecho_device_setfaultstatus(uEchoObject* obj, bool stats);
 bool uecho_device_setmanufacturercode(uEchoObject* obj, uEchoManufactureCode code);
