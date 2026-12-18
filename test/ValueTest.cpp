@@ -121,3 +121,18 @@ BOOST_AUTO_TEST_CASE(ValueUnsignedBounds)
   BOOST_CHECK(!uecho_value_encode(&constraint, uEchoValueNumber, -1, output.data(), output.size(), &size));
   BOOST_CHECK(!uecho_value_encode(&constraint, uEchoValueNumber, INT64_C(4294967296), output.data(), output.size(), &size));
 }
+
+BOOST_AUTO_TEST_CASE(ValueEncodeCanonicalStateName)
+{
+  const uEchoValueStateEntry members[] = { { 1, "run", false }, { 2, "hidden", true }, { 3, "same", false }, { 4, "same", false } };
+  uEchoValueConstraint c = { 1, false, false, 0, 0, 1, nullptr, members, 4 };
+  byte encoded[1];
+  size_t size = 0;
+  BOOST_CHECK(uecho_value_encode_state_name(&c, "run", encoded, sizeof(encoded), &size));
+  BOOST_CHECK_EQUAL(encoded[0], 1);
+  BOOST_CHECK_EQUAL(size, 1u);
+  for (const char* token : { "Run", "hidden", "same", "missing" })
+    BOOST_CHECK(!uecho_value_encode_state_name(&c, token, encoded, sizeof(encoded), &size));
+  c.hasNumber = true;
+  BOOST_CHECK(!uecho_value_encode_state_name(&c, "run", encoded, sizeof(encoded), &size));
+}

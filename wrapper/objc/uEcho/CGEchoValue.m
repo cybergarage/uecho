@@ -5,6 +5,7 @@
  ******************************************************************/
 #import <CGEcho/CGEchoError.h>
 #import <CGEcho/CGEchoValue.h>
+#include <string.h>
 #include <uecho/value.h>
 
 @implementation CGEchoValue
@@ -39,6 +40,21 @@
   size_t size;
   const uEchoValueConstraint* constraint = uecho_standard_getvalueconstraint(groupCode, classCode, epc);
   if (!uecho_value_encode(constraint, (uEchoValueStatus)kind, integer, data, sizeof(data), &size)) {
+    if (error)
+      *error = [NSError errorWithDomain:CGEchoErrorDomain code:constraint ? CGEchoErrorInvalidArgument : CGEchoErrorUnsupportedProperty userInfo:nil];
+    return nil;
+  }
+  return [NSData dataWithBytes:data length:size];
+}
+
++ (NSData*)encodeState:(NSString*)name groupCode:(uint8_t)groupCode classCode:(uint8_t)classCode epc:(uint8_t)epc error:(NSError**)error
+{
+  byte data[4];
+  size_t size;
+  const char* token = name.UTF8String;
+  const uEchoValueConstraint* constraint = uecho_standard_getvalueconstraint(groupCode, classCode, epc);
+  if (!token || [name lengthOfBytesUsingEncoding:NSUTF8StringEncoding] != strlen(token)
+      || !uecho_value_encode_state_name(constraint, token, data, sizeof(data), &size)) {
     if (error)
       *error = [NSError errorWithDomain:CGEchoErrorDomain code:constraint ? CGEchoErrorInvalidArgument : CGEchoErrorUnsupportedProperty userInfo:nil];
     return nil;

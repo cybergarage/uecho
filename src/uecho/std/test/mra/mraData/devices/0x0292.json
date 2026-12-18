@@ -1,0 +1,25 @@
+{
+  "eoj": "0x0292",
+  "className": {
+    "en": "Synthetic second lighting fixture"
+  },
+  "elProperties": [
+    {
+      "epc": "0xB0",
+      "shortName": "fixtureOtherLevel",
+      "propertyName": {
+        "ja": "照度レベル設定",
+        "en": "Light level Setting"
+      },
+      "accessRule": {
+        "get": "optional",
+        "set": "optional",
+        "inf": "optional"
+      },
+      "data": {
+        "$ref": "#/definitions/level",
+        "multipleOf": 2
+      }
+    }
+  ]
+}

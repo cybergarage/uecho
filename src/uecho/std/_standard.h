@@ -42,6 +42,10 @@ typedef struct {
 #if defined(UECHO_DATABASE_CODEC_METADATA) && UECHO_DATABASE_CODEC_METADATA
   const uEchoValueConstraint* valueConstraint;
 #endif
+#if defined(UECHO_DATABASE_VALUE_METADATA) && UECHO_DATABASE_VALUE_METADATA
+  const char* nameJa;
+  const char* shortName;
+#endif
 } uEchoStdProperty;
 
 typedef struct {
@@ -50,6 +54,10 @@ typedef struct {
   const char* name;
   const uEchoStdProperty* props;
   size_t propCnt;
+#if defined(UECHO_DATABASE_VALUE_METADATA) && UECHO_DATABASE_VALUE_METADATA
+  const char* nameJa;
+  const char* shortName;
+#endif
 } uEchoStdObject;
 
 typedef struct {

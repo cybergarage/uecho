@@ -102,3 +102,22 @@ bool uecho_value_encode(const uEchoValueConstraint* constraint, uEchoValueStatus
   memcpy(output, data, constraint->size);
   return true;
 }
+
+bool uecho_value_encode_state_name(const uEchoValueConstraint* constraint, const char* name, byte* output, size_t capacity, size_t* outputSize)
+{
+  if (outputSize)
+    *outputSize = 0;
+  if (!constraint || constraint->hasNumber || !name || !*name || !outputSize)
+    return false;
+  const uEchoValueStateEntry* match = NULL;
+  for (size_t i = 0; i < constraint->stateCount; i++) {
+    const uEchoValueStateEntry* entry = &constraint->states[i];
+    if (entry->name && strcmp(entry->name, name) == 0) {
+      if (match)
+        return false;
+      match = entry;
+    }
+  }
+  return match && !match->readOnly
+      && uecho_value_encode(constraint, uEchoValueState, match->code, output, capacity, outputSize);
+}

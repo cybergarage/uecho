@@ -29,5 +29,8 @@ typedef NS_ENUM(NSInteger, CGEchoValueStatus) {
 /* Pure local conversion; never sends a request or changes access policy. */
 + (nullable instancetype)decodeData:(NSData*)data groupCode:(uint8_t)groupCode classCode:(uint8_t)classCode epc:(uint8_t)epc error:(NSError* _Nullable* _Nullable)error;
 + (nullable NSData*)encodeInteger:(int64_t)integer kind:(CGEchoValueStatus)kind groupCode:(uint8_t)groupCode classCode:(uint8_t)classCode epc:(uint8_t)epc error:(NSError* _Nullable* _Nullable)error;
+/// Exact MRA enum name, not a translation. Rejects aliases, ambiguous names,
+/// read-only members, and numeric-union special states.
++ (nullable NSData*)encodeState:(NSString*)name groupCode:(uint8_t)groupCode classCode:(uint8_t)classCode epc:(uint8_t)epc error:(NSError* _Nullable* _Nullable)error;
 @end
 NS_ASSUME_NONNULL_END

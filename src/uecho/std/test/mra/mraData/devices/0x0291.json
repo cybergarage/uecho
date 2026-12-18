@@ -19,6 +19,7 @@
     },
     {
       "epc": "0xB0",
+      "shortName": "fixtureLightLevel",
       "propertyName": {
         "ja": "照度レベル設定",
         "en": "Light level Setting"
