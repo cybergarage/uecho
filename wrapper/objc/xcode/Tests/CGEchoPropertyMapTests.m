@@ -89,6 +89,29 @@ static NSData* Format2(NSIndexSet* epcs)
   XCTAssertNotNil(appliance.properties[@0x80]);
 }
 
+- (void)testMRAItemNamesAndExactStateDescriptions
+{
+  CGEchoStandardClass* ac = [CGEchoStandardClass classWithGroupCode:1 classCode:0x30];
+  if (![CGEchoStandardClass hasFullDatabase])
+    return;
+  XCTAssertEqualObjects([ac localizedNameForLanguage:@"en-US"], @"Home air conditioner");
+  XCTAssertNil([ac localizedNameForLanguage:@"fr"]);
+#if defined(UECHO_DATABASE_VALUE_METADATA) && UECHO_DATABASE_VALUE_METADATA
+  CGEchoStandardProperty* power = ac.properties[@0x80];
+  XCTAssertEqualObjects([ac localizedNameForLanguage:@"ja-JP"], @"家庭用エアコン");
+  XCTAssertEqualObjects(power.shortName, @"operationStatus");
+  XCTAssertEqualObjects([power localizedNameForLanguage:@"ja_JP"], @"動作状態");
+  XCTAssertNil([power localizedStateDescriptionForCode:0xFE language:@"ja"]);
+#if defined(UECHO_DATABASE_CODEC_METADATA) && UECHO_DATABASE_CODEC_METADATA
+  XCTAssertNotNil([power localizedStateDescriptionForCode:0x30 language:@"ja"]);
+  CGEchoValue* decoded = [CGEchoValue decodeData:Bytes(@[ @0x30 ]) groupCode:1 classCode:0x30 epc:0x80 error:nil];
+  XCTAssertNotNil(decoded.name);
+  XCTAssertEqualObjects([CGEchoValue encodeState:decoded.name groupCode:1 classCode:0x30 epc:0x80 error:nil], Bytes(@[ @0x30 ]));
+  XCTAssertNil([CGEchoValue encodeState:@"undefined" groupCode:1 classCode:0x30 epc:0xB3 error:nil]);
+#endif
+#endif
+}
+
 - (void)testNormalizedValueSchemasKeepAuthoredRangesAndUnsupportedShapes
 {
   CGEchoStandardClass* ac = [CGEchoStandardClass classWithGroupCode:0x01 classCode:0x30];

@@ -57,6 +57,9 @@ typedef struct {
 
 /* NULL means absent/excluded/unsupported metadata, never device support. */
 const uEchoValueConstraint* uecho_standard_getvalueconstraint(byte grpCode, byte clsCode, byte epc);
+/* Exact MRA token for a pure state property; rejects ambiguity, read-only
+ * values, and every numeric-union special. No localization or I/O. */
+bool uecho_value_encode_state_name(const uEchoValueConstraint* constraint, const char* name, byte* output, size_t capacity, size_t* outputSize);
 /* False only for invalid API arguments (including EDT larger than 255 bytes).
  * Schema/value outcomes are reported in value.status. No allocation or I/O. */
 bool uecho_value_decode(const uEchoValueConstraint* constraint, const byte* data, size_t size, uEchoValue* value);

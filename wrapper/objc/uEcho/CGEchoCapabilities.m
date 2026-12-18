@@ -156,7 +156,43 @@ static NSError* CGEchoMapError(NSString* reason)
 
 #import <uecho/std/_standard.h>
 
+static NSString* CGEchoMetadataLanguage(NSString* language)
+{
+  NSString* code = [[[language stringByReplacingOccurrencesOfString:@"_" withString:@"-"] componentsSeparatedByString:@"-"] firstObject].lowercaseString;
+  return ([code isEqualToString:@"en"] || [code isEqualToString:@"ja"]) ? code : nil;
+}
+
+static NSDictionary* CGEchoStateDeclaration(NSDictionary* schema, NSDictionary* definitions, uint32_t code, NSUInteger budget)
+{
+  if (!budget || ![schema isKindOfClass:NSDictionary.class])
+    return nil;
+  NSString* ref = schema[@"$ref"];
+  if ([ref isKindOfClass:NSString.class] && schema.count == 1 && [ref hasPrefix:@"#/definitions/"]) {
+    NSString* key = [ref substringFromIndex:[@"#/definitions/" length]];
+    key = [[key stringByReplacingOccurrencesOfString:@"~1" withString:@"/"] stringByReplacingOccurrencesOfString:@"~0" withString:@"~"];
+    return CGEchoStateDeclaration(definitions[key], definitions, code, budget - 1);
+  }
+  if ([schema[@"type"] isEqual:@"state"]) {
+    for (NSDictionary* member in schema[@"enum"]) {
+      NSString* edt = member[@"edt"];
+      unsigned int nativeCode = 0;
+      if ([edt isKindOfClass:NSString.class]) {
+        NSScanner* scan = [NSScanner scannerWithString:edt];
+        if ([scan scanHexInt:&nativeCode] && scan.isAtEnd && nativeCode == code)
+          return member;
+      }
+    }
+  }
+  for (NSDictionary* alternative in schema[@"oneOf"]) {
+    NSDictionary* member = CGEchoStateDeclaration(alternative, definitions, code, budget - 1);
+    if (member)
+      return member;
+  }
+  return nil;
+}
+
 @interface CGEchoStandardProperty ()
+@property (nonatomic, copy, nullable) NSString* japaneseName;
 - (instancetype)initWithDefinition:(const uEchoStdProperty*)definition group:(uint8_t)group classCode:(uint8_t)classCode;
 @end
 
@@ -247,12 +283,23 @@ static NSDictionary* CGEchoNormalizedValueSchema(NSDictionary* schema, const uEc
 #endif
 
 @implementation CGEchoStandardProperty
+- (NSString*)localizedNameForLanguage:(NSString*)language
+{
+  NSString* code = CGEchoMetadataLanguage(language);
+  if ([code isEqualToString:@"en"])
+    return self.name;
+  return [code isEqualToString:@"ja"] ? self.japaneseName : nil;
+}
 - (instancetype)initWithDefinition:(const uEchoStdProperty*)definition group:(uint8_t)group classCode:(uint8_t)classCode
 {
   if ((self = [super init]) == nil)
     return nil;
   _epc = definition->code;
   _name = [[NSString alloc] initWithUTF8String:definition->name];
+#if defined(UECHO_DATABASE_VALUE_METADATA) && UECHO_DATABASE_VALUE_METADATA
+  _japaneseName = definition->nameJa ? @(definition->nameJa) : nil;
+  _shortName = definition->shortName ? @(definition->shortName) : nil;
+#endif
   _standardAttributes = definition->attr;
 #if defined(UECHO_DATABASE_VALUE_METADATA) && UECHO_DATABASE_VALUE_METADATA
   if (definition->valueSchema) {
@@ -266,6 +313,21 @@ static NSDictionary* CGEchoNormalizedValueSchema(NSDictionary* schema, const uEc
 #endif
   return self;
 }
+- (NSString*)localizedStateDescriptionForCode:(uint32_t)code language:(NSString*)language
+{
+  NSString* key = CGEchoMetadataLanguage(language);
+  if (!key)
+    return nil;
+  for (NSDictionary* state in self.normalizedValueSchema[@"states"]) {
+    if ([state[@"code"] unsignedIntValue] != code)
+      continue;
+    NSDictionary* declaration = CGEchoStateDeclaration(self.valueSchema, [CGEchoStandardClass valueDefinitions], code, 32);
+    NSString* text = declaration[@"descriptions"][key];
+    if ([declaration[@"name"] isEqual:state[@"name"]] && [text isKindOfClass:NSString.class])
+      return text;
+  }
+  return nil;
+}
 - (BOOL)hasValueMetadata
 {
   return self.valueSchema != nil;
@@ -277,10 +339,18 @@ static NSDictionary* CGEchoNormalizedValueSchema(NSDictionary* schema, const uEc
 @end
 
 @interface CGEchoStandardClass ()
+@property (nonatomic, copy, nullable) NSString* japaneseName;
 - (instancetype)initWithDefinition:(const uEchoStdObject*)definition;
 @end
 
 @implementation CGEchoStandardClass
+- (NSString*)localizedNameForLanguage:(NSString*)language
+{
+  NSString* code = CGEchoMetadataLanguage(language);
+  if ([code isEqualToString:@"en"])
+    return self.name;
+  return [code isEqualToString:@"ja"] ? self.japaneseName : nil;
+}
 + (instancetype)classWithGroupCode:(uint8_t)groupCode classCode:(uint8_t)classCode
 {
   const uEchoStdObject* definition = uecho_std_getobject(groupCode, classCode);
@@ -293,6 +363,10 @@ static NSDictionary* CGEchoNormalizedValueSchema(NSDictionary* schema, const uEc
   _groupCode = definition->grpCode;
   _classCode = definition->clsCode;
   _name = [[NSString alloc] initWithUTF8String:definition->name];
+#if defined(UECHO_DATABASE_VALUE_METADATA) && UECHO_DATABASE_VALUE_METADATA
+  _japaneseName = definition->nameJa ? @(definition->nameJa) : nil;
+  _shortName = definition->shortName ? @(definition->shortName) : nil;
+#endif
   NSMutableDictionary* properties = [NSMutableDictionary dictionary];
   // MRA guidebook section 3.3: device definitions override superclass metadata.
   // Node profiles have their own definitions. This does not alter C device defaults.

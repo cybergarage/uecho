@@ -227,3 +227,25 @@ Always check device maps and apply your own operation policy.
 
 Scalar EDT conversion is now available through `CGEchoValue`; see
 [the C codec and HomeKit migration guide](edt-codec.md).
+
+
+### Localized MRA names and exact state tokens
+
+\`CGEchoStandardClass\` and \`CGEchoStandardProperty\` expose the official
+\`shortName\` when present and \`localizedName(forLanguage:)\` for English and
+Japanese (including regional language tags). English retains the existing
+\`name\`; missing translations/languages return nil. The tables are generated
+from [MRA English data v1.3.0](https://echonet.jp/spec_mra_rr2_en/), which
+contains both name translations, with the archive's copyright notice retained
+in \`src/uecho/std/MRA-COPYRIGHT.txt\`. Optional name fields are compiled with
+value metadata; reduced or disabled databases do not invent missing names.
+
+The exact MRA enum \`name\` on \`CGEchoValue\` is a machine token. For display,
+\`localizedStateDescription(forCode:language:)\` returns official prose where
+available for a validated native state, including read-only special states.
+For conversion, \`CGEchoValue.encodeState(_:groupCode:classCode:epc:)\` and C
+\`uecho_value_encode_state_name\` accept an unambiguous, writable token from a
+pure native state schema. They reject missing, ambiguous, read-only, and
+numeric-union special tokens. Decoded \`unit\`, number, raw bytes, and range
+continue to come from the existing native codec; these changes do not add a
+codec for complex shapes or authorize I/O.

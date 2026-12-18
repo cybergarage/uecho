@@ -271,6 +271,8 @@ foreach my $sub_dir (@mra_sub_dirs) {
         epc   => $epc,
         schema => exists $prop->{data} ? JSON::PP->new->canonical->encode($prop->{data}) : undef,
         name  => $prop_name,
+        name_ja => $prop->{propertyName}{ja},
+        short_name => $prop->{shortName},
         attr  => attr_expr($prop->{accessRule}, $what),
         latest => is_latest($prop),
         validRelease => $prop->{validRelease},
@@ -286,6 +288,8 @@ foreach my $sub_dir (@mra_sub_dirs) {
     my $class = {
       code      => $code,
       name      => $name,
+      name_ja   => $json->{className}{ja},
+      short_name => $json->{shortName},
       essential => $essential_dirs{$sub_dir} ? 1 : 0,
       props     => [map { $props{$_}{entry} } sort { $props{$a}{order} <=> $props{$b}{order} } keys %props],
       validRelease => $json->{validRelease},
@@ -324,9 +328,11 @@ print <<"HEADER";
 #if defined(UECHO_DATABASE_VALUE_METADATA) && UECHO_DATABASE_VALUE_METADATA
 #define UECHO_STD_SCHEMA(value) value
 #define UECHO_STD_SCHEMA_FIELD(value) , value
+#define UECHO_STD_LABEL_FIELDS(ja, token) , ja, token
 #else
 #define UECHO_STD_SCHEMA(value) NULL
 #define UECHO_STD_SCHEMA_FIELD(value)
+#define UECHO_STD_LABEL_FIELDS(ja, token)
 #endif
 
 HEADER
@@ -377,11 +383,16 @@ foreach my $id (0 .. $#property_definitions) {
   print "#endif\n" unless $entry->{essential};
 }
 print "#else\n#define UECHO_STD_CODEC_FIELD(value)\n#endif\n\n";
+sub label_fields {
+  my ($entry) = @_;
+  return " UECHO_STD_LABEL_FIELDS(" . join(", ", map { defined($_) && !ref($_) && length($_) ? c_string($_) : "NULL" } ($entry->{name_ja}, $entry->{short_name})) . ")";
+}
+
 foreach my $id (0 .. $#property_definitions) {
   my $entry = $property_definitions[$id];
   my $prop = $entry->{prop};
   print "#if !defined(UECHO_DATABASE_NONE)\n" unless $entry->{essential};
-  printf("#define UECHO_STD_PROPERTY_%04d { 0x%s, %s, %s UECHO_STD_SCHEMA_FIELD(%s) UECHO_STD_CODEC_FIELD(%s) }\n", $id, $prop->{epc}, $prop->{attr}, c_string($prop->{name}), defined $prop->{schema} ? c_string($prop->{schema}) : "NULL", $entry->{codec});
+  printf("#define UECHO_STD_PROPERTY_%04d { 0x%s, %s, %s UECHO_STD_SCHEMA_FIELD(%s) UECHO_STD_CODEC_FIELD(%s)%s }\n", $id, $prop->{epc}, $prop->{attr}, c_string($prop->{name}), defined $prop->{schema} ? c_string($prop->{schema}) : "NULL", $entry->{codec}, label_fields($prop));
   print "#endif\n" unless $entry->{essential};
 }
 print "\n";
@@ -414,10 +425,10 @@ foreach my $code (@codes) {
   }
   my ($grp, $cls) = (substr($code, 0, 2), substr($code, 2, 2));
   if (@{$class->{props}}) {
-    printf("  { 0x%s, 0x%s, %s, uecho_std_props_%s, sizeof(uecho_std_props_%s) / sizeof(uecho_std_props_%s[0]) },\n", $grp, $cls, c_string($class->{name}), $code, $code, $code);
+    printf("  { 0x%s, 0x%s, %s, uecho_std_props_%s, sizeof(uecho_std_props_%s) / sizeof(uecho_std_props_%s[0])%s },\n", $grp, $cls, c_string($class->{name}), $code, $code, $code, label_fields($class));
   }
   else {
-    printf("  { 0x%s, 0x%s, %s, NULL, 0 },\n", $grp, $cls, c_string($class->{name}));
+    printf("  { 0x%s, 0x%s, %s, NULL, 0%s },\n", $grp, $cls, c_string($class->{name}), label_fields($class));
   }
 }
 print "#endif\n" if $guarded;

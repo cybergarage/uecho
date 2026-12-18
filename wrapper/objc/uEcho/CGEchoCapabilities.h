@@ -66,6 +66,10 @@ typedef NS_ENUM(NSInteger, CGEchoCapabilityState) {
 - (instancetype)init NS_UNAVAILABLE;
 @property (nonatomic, readonly) CGEchoEPC epc;
 @property (nonatomic, readonly, copy) NSString* name;
+/// Exact MRA stable short name, where present; not a localized UI label.
+@property (nonatomic, readonly, copy, nullable) NSString* shortName;
+/// Supports English/Japanese language tags; nil when unavailable.
+- (nullable NSString*)localizedNameForLanguage:(NSString*)language NS_SWIFT_NAME(localizedName(forLanguage:));
 /// Raw uEchoPropertyAttr flags, including separate mandatory bits.
 @property (nonatomic, readonly) uint8_t standardAttributes;
 /// YES when this build retains the original MRA data schema.
@@ -80,6 +84,9 @@ typedef NS_ENUM(NSInteger, CGEchoCapabilityState) {
 /// minimum/maximum when declared, wireMinimum/wireMaximum, and states.
 /// No step is inferred. A profile never authorizes device writes.
 @property (nonatomic, readonly, copy, nullable) NSDictionary<NSString*, id>* normalizedValueSchema;
+/// Official prose for an exact, unambiguous native state, including read-only
+/// special values. Not an operation token or an indication of writability.
+- (nullable NSString*)localizedStateDescriptionForCode:(uint32_t)code language:(NSString*)language NS_SWIFT_NAME(localizedStateDescription(forCode:language:));
 @end
 
 @interface CGEchoStandardClass : NSObject <NSCopying>
@@ -87,6 +94,10 @@ typedef NS_ENUM(NSInteger, CGEchoCapabilityState) {
 @property (nonatomic, readonly) uint8_t groupCode;
 @property (nonatomic, readonly) uint8_t classCode;
 @property (nonatomic, readonly, copy) NSString* name;
+/// Exact MRA stable short name, where present; not a localized UI label.
+@property (nonatomic, readonly, copy, nullable) NSString* shortName;
+/// Supports English/Japanese language tags; nil when unavailable.
+- (nullable NSString*)localizedNameForLanguage:(NSString*)language NS_SWIFT_NAME(localizedName(forLanguage:));
 @property (nonatomic, readonly, copy) NSDictionary<NSNumber*, CGEchoStandardProperty*>* properties;
 /// nil for an unknown or excluded class; never fabricates superclass-only device metadata.
 + (nullable instancetype)classWithGroupCode:(uint8_t)groupCode classCode:(uint8_t)classCode;
