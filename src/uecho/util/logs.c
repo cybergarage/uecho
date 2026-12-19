@@ -23,7 +23,7 @@ void uecho_net_socket_log(int severity, const char* prefix, const char* fromAddr
   size_t offset;
   size_t n;
 
-  if (!msgBytes || msgLen == 0)
+  if (!uecho_log_is_enabled(severity) || !msgBytes || msgLen == 0)
     return;
 
   offset = 0;
