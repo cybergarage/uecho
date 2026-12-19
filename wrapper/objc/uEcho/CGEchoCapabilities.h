@@ -60,6 +60,17 @@ typedef NS_ENUM(NSInteger, CGEchoCapabilityState) {
 
 @end
 
+/// Separate optional/mandatory flags from the compiled standard. A flag is
+/// not evidence that a remote device advertised or permits the operation.
+typedef NS_OPTIONS(uint8_t, CGEchoStandardAccess) {
+  CGEchoStandardAccessRead = 0x01,
+  CGEchoStandardAccessWrite = 0x02,
+  CGEchoStandardAccessNotify = 0x04,
+  CGEchoStandardAccessReadRequired = 0x10,
+  CGEchoStandardAccessWriteRequired = 0x20,
+  CGEchoStandardAccessNotifyRequired = 0x40,
+};
+
 /// Immutable metadata copied from the compiled C standard tables, independent of a controller.
 /// Attributes describe standard definitions; only remote property maps establish device support.
 @interface CGEchoStandardProperty : NSObject <NSCopying>
@@ -72,6 +83,11 @@ typedef NS_ENUM(NSInteger, CGEchoCapabilityState) {
 - (nullable NSString*)localizedNameForLanguage:(NSString*)language NS_SWIFT_NAME(localizedName(forLanguage:));
 /// Raw uEchoPropertyAttr flags, including separate mandatory bits.
 @property (nonatomic, readonly) uint8_t standardAttributes;
+@property (nonatomic, readonly) CGEchoStandardAccess standardAccess;
+/// True if either the optional or required standard bit is present.
+@property (nonatomic, readonly) BOOL declaresReadAccess;
+@property (nonatomic, readonly) BOOL declaresWriteAccess;
+@property (nonatomic, readonly) BOOL declaresNotifyAccess;
 /// YES when this build retains the original MRA data schema.
 @property (nonatomic, readonly) BOOL hasValueMetadata;
 /// Immutable original MRA schema; refs resolve via CGEchoStandardClass.valueDefinitions.

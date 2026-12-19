@@ -89,6 +89,34 @@ static NSData* Format2(NSIndexSet* epcs)
   XCTAssertNotNil(appliance.properties[@0x80]);
 }
 
+- (void)testTypedProtocolMetadataDoesNotConflateAccessOrProfiles
+{
+  XCTAssertEqual(CGEchoEOJClassCode(0x0F2001), 0x0F20);
+  XCTAssertEqual(CGEchoEOJInstanceCode(0x029101), 1);
+  XCTAssertTrue(CGEchoEOJIsConcrete(0x029101));
+  XCTAssertFalse(CGEchoEOJIsConcrete(0x029100));
+  XCTAssertFalse(CGEchoEOJIsConcrete(0x01029101));
+  XCTAssertEqualObjects(CGEchoDecodeManufacturerCode(Bytes(@[ @0x01, @0x02, @0x03 ])), @0x010203);
+  XCTAssertNil(CGEchoDecodeManufacturerCode(Bytes(@[ @0x02, @0x03 ])));
+  XCTAssertEqualObjects(CGEchoDecodeDeviceStandardRelease(Bytes(@[ @0, @0, @0x52, @0 ])), @"R");
+  XCTAssertNil(CGEchoDecodeDeviceStandardRelease(Bytes(@[ @0, @0, @1, @0 ])));
+  XCTAssertNil(CGEchoDecodeDeviceStandardRelease(Bytes(@[ @0, @0, @0x52 ])));
+  CGEchoStandardClass* light = [CGEchoStandardClass classWithGroupCode:2 classCode:0x90];
+  if (light) {
+    CGEchoStandardProperty* power = light.properties[@(CGEchoEPCOperationStatus)];
+    CGEchoStandardProperty* level = light.properties[@0xB0];
+    XCTAssertTrue(power.declaresReadAccess);
+    XCTAssertTrue(power.declaresWriteAccess);
+    XCTAssertTrue(power.standardAccess & CGEchoStandardAccessWriteRequired);
+    XCTAssertTrue(level.declaresWriteAccess);
+    XCTAssertTrue(level.standardAccess & CGEchoStandardAccessWrite);
+    XCTAssertFalse(level.standardAccess & CGEchoStandardAccessWriteRequired);
+    CGEchoStandardProperty* maker = light.properties[@(CGEchoEPCManufacturerCode)];
+    XCTAssertTrue(maker.declaresReadAccess);
+    XCTAssertFalse(maker.declaresWriteAccess);
+  }
+}
+
 - (void)testMRAItemNamesAndExactStateDescriptions
 {
   CGEchoStandardClass* ac = [CGEchoStandardClass classWithGroupCode:1 classCode:0x30];

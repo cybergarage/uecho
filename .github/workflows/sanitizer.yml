@@ -31,6 +31,9 @@ jobs:
     - name: build
       run: cmake --build build-asan -j 4
     - name: test
+      timeout-minutes: 4
       env:
         UBSAN_OPTIONS: print_stacktrace=1:halt_on_error=1
-      run: ./build-asan/test/unix/uechotest
+      # A pseudo-terminal flushes progress without stdbuf's ASan-incompatible preload.
+      # script -e preserves the test program's exit status.
+      run: script -qefc './build-asan/test/unix/uechotest --log_level=test_suite --color_output=no' /dev/null

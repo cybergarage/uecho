@@ -11,6 +11,29 @@
 #import "CGEchoError.h"
 #import "CGEchoTypes.h"
 #import "Private/CGEchoInternal.h"
+#include <uecho/device.h>
+
+_Static_assert((int)CGEchoEPCInstallationLocation == (int)uEchoDeviceInstallationLocation, "EPC drift");
+_Static_assert((int)CGEchoEPCStandardVersion == (int)uEchoDeviceStandardVersion, "EPC drift");
+_Static_assert((int)CGEchoEPCIdentificationNumber == (int)uEchoDeviceIdentificationNumber, "EPC drift");
+_Static_assert((int)CGEchoEPCManufacturerCode == (int)uEchoObjectManufacturerCode, "EPC drift");
+_Static_assert((int)CGEchoEPCProductCode == (int)uEchoDeviceProductCode, "EPC drift");
+_Static_assert((int)CGEchoEPCProductionNumber == (int)uEchoDeviceProductionNumber, "EPC drift");
+
+uint16_t CGEchoEOJClassCode(CGEchoEOJ eoj)
+{
+  return uecho_eoj_getclasscode(eoj);
+}
+
+uint8_t CGEchoEOJInstanceCode(CGEchoEOJ eoj)
+{
+  return uecho_eoj_getinstancecode(eoj);
+}
+
+BOOL CGEchoEOJIsConcrete(CGEchoEOJ eoj)
+{
+  return uecho_eoj_isconcrete(eoj);
+}
 
 NSErrorDomain const CGEchoErrorDomain = @"org.cybergarage.uecho";
 
@@ -29,7 +52,19 @@ const uint16_t CGEchoUDPPort = 3610;
 
 NSError* CGEchoMakeError(CGEchoErrorCode code, NSString* description, NSDictionary* _Nullable info)
 {
-  NSMutableDictionary* userInfo = [NSMutableDictionary dictionaryWithDictionary:info ?: @{}];
+  NSMutableDictionary* userInfo = [NSMutableDictionary dictionaryWithDictionary:info ?: @ { }];
   userInfo[NSLocalizedDescriptionKey] = description;
   return [NSError errorWithDomain:CGEchoErrorDomain code:code userInfo:userInfo];
+}
+
+NSNumber* CGEchoDecodeManufacturerCode(NSData* data)
+{
+  uEchoManufactureCode code;
+  return uecho_decode_manufacturer_code(data.bytes, data.length, &code) ? @(code) : nil;
+}
+
+NSString* CGEchoDecodeDeviceStandardRelease(NSData* data)
+{
+  char release = uecho_decode_device_standard_release(data.bytes, data.length);
+  return release ? [NSString stringWithFormat:@"%c", release] : nil;
 }

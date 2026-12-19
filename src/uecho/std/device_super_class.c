@@ -165,3 +165,10 @@ uEchoManufactureCode uecho_device_getmanufacturercode(uEchoObject* obj)
 {
   return uecho_object_getmanufacturercode(obj);
 }
+
+char uecho_decode_device_standard_release(const byte* data, size_t size)
+{
+  if (!data || size != uEchoDeviceStandardVersionSize || data[2] < 'A' || data[2] > 'Z')
+    return uEchoDeviceVersionUnknown;
+  return (char)data[2];
+}

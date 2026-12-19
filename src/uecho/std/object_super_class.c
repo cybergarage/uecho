@@ -114,3 +114,11 @@ void uecho_object_clearpropertymapcaches(uEchoObject* obj)
   }
   obj->getPropMapSize = 0;
 }
+
+bool uecho_decode_manufacturer_code(const byte* data, size_t size, uEchoManufactureCode* code)
+{
+  if (!code || !data || size != uEchoObjectManufacturerCodeLen)
+    return false;
+  *code = ((uEchoManufactureCode)data[0] << 16) | ((uEchoManufactureCode)data[1] << 8) | data[2];
+  return true;
+}
