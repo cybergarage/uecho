@@ -60,6 +60,8 @@ $(document).ready(function(){initNavTree('log_8c.html',''); initResizable(); });
 <div id="doc-content">
 <div class="header">
   <div class="summary">
+<a href="#nested-classes">Data Structures</a> &#124;
+<a href="#define-members">Macros</a> &#124;
 <a href="#func-members">Functions</a> &#124;
 <a href="#var-members">Variables</a>  </div>
   <div class="headertitle"><div class="title">log.c File Reference</div></div>
@@ -73,29 +75,366 @@ $(document).ready(function(){initNavTree('log_8c.html',''); initResizable(); });
 <code>#include &lt;<a class="el" href="__log_8h.html">uecho/util/_log.h</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="mutex_8h.html">uecho/util/mutex.h</a>&gt;</code><br />
 </div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Data Structures</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structHandler.html">Handler</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="define-members" name="define-members"></a>
+Macros</h2></td></tr>
+<tr class="memitem:ac500fc2c46c87584ac9d79ef51a2c383"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="log_8c.html#ac500fc2c46c87584ac9d79ef51a2c383">UECHO_LOG_LOCK</a>()&#160;&#160;&#160;pthread_mutex_lock(&amp;<a class="el" href="log_8c.html#a30047bcfe52a18b75cc67967fcb999db">logMutex</a>)</td></tr>
+<tr class="separator:ac500fc2c46c87584ac9d79ef51a2c383"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a22cead9e1e974cb2c18dcd80617c58a4"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="log_8c.html#a22cead9e1e974cb2c18dcd80617c58a4">UECHO_LOG_UNLOCK</a>()&#160;&#160;&#160;pthread_mutex_unlock(&amp;<a class="el" href="log_8c.html#a30047bcfe52a18b75cc67967fcb999db">logMutex</a>)</td></tr>
+<tr class="separator:a22cead9e1e974cb2c18dcd80617c58a4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1756b6c58e9fd9725af41bca9bf31a3a"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="log_8c.html#a1756b6c58e9fd9725af41bca9bf31a3a">LOG_THREAD_LOCAL</a>&#160;&#160;&#160;_Thread_local</td></tr>
+<tr class="separator:a1756b6c58e9fd9725af41bca9bf31a3a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr class="memitem:ade2fe30ad746abdf06e41c7515c1da0f"><td class="memItemLeft" align="right" valign="top">static const char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="log_8c.html#ade2fe30ad746abdf06e41c7515c1da0f">uecho_log_type2string</a> (int type)</td></tr>
-<tr class="separator:ade2fe30ad746abdf06e41c7515c1da0f"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a842cbd33b36311898b84435bc95d8f95"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="log_8c.html#a842cbd33b36311898b84435bc95d8f95">uecho_log_setlevel</a> (<a class="el" href="log_8h.html#ae3f414b23a15e3e65aa2eb72dceaabe7">uEchoLogLevel</a> level)</td></tr>
 <tr class="separator:a842cbd33b36311898b84435bc95d8f95"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aacf89d12362c0699b7551cbb67f220f4"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="log_8c.html#aacf89d12362c0699b7551cbb67f220f4">uecho_log_release_handler</a> (struct <a class="el" href="structHandler.html">Handler</a> *target)</td></tr>
+<tr class="separator:aacf89d12362c0699b7551cbb67f220f4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae7c0417fd060d1f44521e224b9fb0405"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="log_8c.html#ae7c0417fd060d1f44521e224b9fb0405">uecho_log_set_jsonl_handler</a> (<a class="el" href="log_8h.html#a17d65d7e989157dda27aa90f93d8c95b">uEchoLogJSONLHandler</a> callback, void *context, <a class="el" href="log_8h.html#a89b2d7e4ffe63ae4bfd6439490f2b480">uEchoLogContextRelease</a> release, int severityMask, int shareSafeOnly)</td></tr>
+<tr class="separator:ae7c0417fd060d1f44521e224b9fb0405"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af6dd8c7690e77f0c9e2d7bca4f1cce9e"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="log_8c.html#af6dd8c7690e77f0c9e2d7bca4f1cce9e">uecho_log_target_enabled</a> (const struct <a class="el" href="structHandler.html">Handler</a> *target, int severity, int safe)</td></tr>
+<tr class="separator:af6dd8c7690e77f0c9e2d7bca4f1cce9e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a26b7273be90df82519411a1f5d2e6052"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="log_8c.html#a26b7273be90df82519411a1f5d2e6052">uecho_log_is_enabled_internal</a> (int severity, int safe)</td></tr>
+<tr class="separator:a26b7273be90df82519411a1f5d2e6052"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1f6bbdc7d5f244c03c4936a63938ca1d"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="log_8c.html#a1f6bbdc7d5f244c03c4936a63938ca1d">uecho_log_is_enabled</a> (int severity)</td></tr>
+<tr class="separator:a1f6bbdc7d5f244c03c4936a63938ca1d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a80dc0f35631b57918f194102fca38a80"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="log_8c.html#a80dc0f35631b57918f194102fca38a80">uecho_log_file_line</a> (const char *line, size_t size, void *context)</td></tr>
+<tr class="separator:a80dc0f35631b57918f194102fca38a80"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa205be60114f189f1b51945475431198"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="log_8c.html#aa205be60114f189f1b51945475431198">uecho_log_close_file</a> (void *context)</td></tr>
+<tr class="separator:aa205be60114f189f1b51945475431198"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6b4bbc299e2852af4c1ed96292945123"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="log_8c.html#a6b4bbc299e2852af4c1ed96292945123">uecho_log_add_target</a> (const char *name, int mask)</td></tr>
+<tr class="separator:a6b4bbc299e2852af4c1ed96292945123"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aaff4d3fdb5bf9c92841cf87908f51a50"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="log_8c.html#aaff4d3fdb5bf9c92841cf87908f51a50">uecho_log_clear_targets</a> (void)</td></tr>
+<tr class="separator:aaff4d3fdb5bf9c92841cf87908f51a50"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af3f74a092d933eee806ddd99703b3581"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="log_8c.html#af3f74a092d933eee806ddd99703b3581">uecho_log_utc_timestamp</a> (char output[21])</td></tr>
+<tr class="separator:af3f74a092d933eee806ddd99703b3581"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab972527c1064d33ba5fcbc06747e395e"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="log_8c.html#ab972527c1064d33ba5fcbc06747e395e">uecho_log_emit_line</a> (int severity, int safe, const char *line)</td></tr>
+<tr class="separator:ab972527c1064d33ba5fcbc06747e395e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a05b64bdb0f1a7d871497006cfada16d8"><td class="memItemLeft" align="right" valign="top">static size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="log_8c.html#a05b64bdb0f1a7d871497006cfada16d8">uecho_log_utf8_width</a> (const unsigned char *bytes, size_t remaining)</td></tr>
+<tr class="separator:a05b64bdb0f1a7d871497006cfada16d8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:adb5cd718506215a6ba10efa5b626f943"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="log_8c.html#adb5cd718506215a6ba10efa5b626f943">uecho_log_escape_message</a> (char *output, const unsigned char *bytes, size_t count)</td></tr>
+<tr class="separator:adb5cd718506215a6ba10efa5b626f943"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a4d2df940b664900483272921ac91ee92"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="log_8c.html#a4d2df940b664900483272921ac91ee92">uecho_log_output</a> (int severity, const char *file, int lineN, const char *function, const char *format,...)</td></tr>
 <tr class="separator:a4d2df940b664900483272921ac91ee92"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
-<tr class="memitem:a718e27f90ff60d8270ef17457c1f81e7"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="log_8h.html#ae3f414b23a15e3e65aa2eb72dceaabe7">uEchoLogLevel</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="log_8c.html#a718e27f90ff60d8270ef17457c1f81e7">logLevel</a> = <a class="el" href="log_8h.html#ae3f414b23a15e3e65aa2eb72dceaabe7aa9519589ac9f9c9623d1870b1d897df2">UECHO_LOG_NONE</a></td></tr>
-<tr class="separator:a718e27f90ff60d8270ef17457c1f81e7"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ad21db43d8eafd0572d11051078768434"><td class="memItemLeft" align="right" valign="top">static const char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="log_8c.html#ad21db43d8eafd0572d11051078768434">logErrorS</a> = <a class="el" href="__log_8h.html#a49343090fd9faa60f8ca55d50ca468a8">UECHO_LOG_ERROR_S</a></td></tr>
-<tr class="separator:ad21db43d8eafd0572d11051078768434"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a9d2a5a747b995ae3d66504cbea07861e"><td class="memItemLeft" align="right" valign="top">static const char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="log_8c.html#a9d2a5a747b995ae3d66504cbea07861e">logWarningS</a> = <a class="el" href="__log_8h.html#ae75ad62091b73631620f19ca8d59d9ee">UECHO_LOG_WARN_S</a></td></tr>
-<tr class="separator:a9d2a5a747b995ae3d66504cbea07861e"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:abecd9d5a93a7a1b9a25b54b6ffddf78b"><td class="memItemLeft" align="right" valign="top">static const char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="log_8c.html#abecd9d5a93a7a1b9a25b54b6ffddf78b">logInfoS</a> = <a class="el" href="__log_8h.html#a030340e1cdcd38302771aafb2a326728">UECHO_LOG_INFO_S</a></td></tr>
-<tr class="separator:abecd9d5a93a7a1b9a25b54b6ffddf78b"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a91e7335382ee65ea54588cda28fc194f"><td class="memItemLeft" align="right" valign="top">static const char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="log_8c.html#a91e7335382ee65ea54588cda28fc194f">logDebugS</a> = <a class="el" href="__log_8h.html#a9b1360d0c0bb8f842a202b7f44295949">UECHO_LOG_DEBUG_S</a></td></tr>
-<tr class="separator:a91e7335382ee65ea54588cda28fc194f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a30047bcfe52a18b75cc67967fcb999db"><td class="memItemLeft" align="right" valign="top">static pthread_mutex_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="log_8c.html#a30047bcfe52a18b75cc67967fcb999db">logMutex</a> = PTHREAD_MUTEX_INITIALIZER</td></tr>
+<tr class="separator:a30047bcfe52a18b75cc67967fcb999db"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa9a43d6095b0e88df7c5afbe470f968d"><td class="memItemLeft" align="right" valign="top">static struct <a class="el" href="structHandler.html">Handler</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="log_8c.html#aa9a43d6095b0e88df7c5afbe470f968d">targets</a></td></tr>
+<tr class="separator:aa9a43d6095b0e88df7c5afbe470f968d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:add0e32bb60da7d936997f8d8f87c9076"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="log_8c.html#a1756b6c58e9fd9725af41bca9bf31a3a">LOG_THREAD_LOCAL</a> int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="log_8c.html#add0e32bb60da7d936997f8d8f87c9076">insideHandler</a></td></tr>
+<tr class="separator:add0e32bb60da7d936997f8d8f87c9076"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2a5b7d8eff7f31db269edda2116af6a3"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="log_8h.html#ae3f414b23a15e3e65aa2eb72dceaabe7">uEchoLogLevel</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="log_8c.html#a2a5b7d8eff7f31db269edda2116af6a3">legacyLevel</a> = <a class="el" href="log_8h.html#ae3f414b23a15e3e65aa2eb72dceaabe7aa9519589ac9f9c9623d1870b1d897df2">UECHO_LOG_NONE</a></td></tr>
+<tr class="separator:a2a5b7d8eff7f31db269edda2116af6a3"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
+<h2 class="groupheader">Macro Definition Documentation</h2>
+<a id="a1756b6c58e9fd9725af41bca9bf31a3a" name="a1756b6c58e9fd9725af41bca9bf31a3a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1756b6c58e9fd9725af41bca9bf31a3a">&#9670;&nbsp;</a></span>LOG_THREAD_LOCAL</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define LOG_THREAD_LOCAL&#160;&#160;&#160;_Thread_local</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ac500fc2c46c87584ac9d79ef51a2c383" name="ac500fc2c46c87584ac9d79ef51a2c383"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac500fc2c46c87584ac9d79ef51a2c383">&#9670;&nbsp;</a></span>UECHO_LOG_LOCK</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define UECHO_LOG_LOCK</td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td>&#160;&#160;&#160;pthread_mutex_lock(&amp;<a class="el" href="log_8c.html#a30047bcfe52a18b75cc67967fcb999db">logMutex</a>)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a22cead9e1e974cb2c18dcd80617c58a4" name="a22cead9e1e974cb2c18dcd80617c58a4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a22cead9e1e974cb2c18dcd80617c58a4">&#9670;&nbsp;</a></span>UECHO_LOG_UNLOCK</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define UECHO_LOG_UNLOCK</td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td>&#160;&#160;&#160;pthread_mutex_unlock(&amp;<a class="el" href="log_8c.html#a30047bcfe52a18b75cc67967fcb999db">logMutex</a>)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <h2 class="groupheader">Function Documentation</h2>
+<a id="a6b4bbc299e2852af4c1ed96292945123" name="a6b4bbc299e2852af4c1ed96292945123"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6b4bbc299e2852af4c1ed96292945123">&#9670;&nbsp;</a></span>uecho_log_add_target()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int uecho_log_add_target </td>
+          <td>(</td>
+          <td class="paramtype">const char *&#160;</td>
+          <td class="paramname"><em>name</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>mask</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aaff4d3fdb5bf9c92841cf87908f51a50" name="aaff4d3fdb5bf9c92841cf87908f51a50"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaff4d3fdb5bf9c92841cf87908f51a50">&#9670;&nbsp;</a></span>uecho_log_clear_targets()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int uecho_log_clear_targets </td>
+          <td>(</td>
+          <td class="paramtype">void&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aa205be60114f189f1b51945475431198" name="aa205be60114f189f1b51945475431198"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa205be60114f189f1b51945475431198">&#9670;&nbsp;</a></span>uecho_log_close_file()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static void uecho_log_close_file </td>
+          <td>(</td>
+          <td class="paramtype">void *&#160;</td>
+          <td class="paramname"><em>context</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ab972527c1064d33ba5fcbc06747e395e" name="ab972527c1064d33ba5fcbc06747e395e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab972527c1064d33ba5fcbc06747e395e">&#9670;&nbsp;</a></span>uecho_log_emit_line()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static void uecho_log_emit_line </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>severity</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>safe</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *&#160;</td>
+          <td class="paramname"><em>line</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="adb5cd718506215a6ba10efa5b626f943" name="adb5cd718506215a6ba10efa5b626f943"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adb5cd718506215a6ba10efa5b626f943">&#9670;&nbsp;</a></span>uecho_log_escape_message()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static void uecho_log_escape_message </td>
+          <td>(</td>
+          <td class="paramtype">char *&#160;</td>
+          <td class="paramname"><em>output</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const unsigned char *&#160;</td>
+          <td class="paramname"><em>bytes</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t&#160;</td>
+          <td class="paramname"><em>count</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a80dc0f35631b57918f194102fca38a80" name="a80dc0f35631b57918f194102fca38a80"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a80dc0f35631b57918f194102fca38a80">&#9670;&nbsp;</a></span>uecho_log_file_line()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static void uecho_log_file_line </td>
+          <td>(</td>
+          <td class="paramtype">const char *&#160;</td>
+          <td class="paramname"><em>line</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t&#160;</td>
+          <td class="paramname"><em>size</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *&#160;</td>
+          <td class="paramname"><em>context</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a1f6bbdc7d5f244c03c4936a63938ca1d" name="a1f6bbdc7d5f244c03c4936a63938ca1d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1f6bbdc7d5f244c03c4936a63938ca1d">&#9670;&nbsp;</a></span>uecho_log_is_enabled()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int uecho_log_is_enabled </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>severity</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a26b7273be90df82519411a1f5d2e6052" name="a26b7273be90df82519411a1f5d2e6052"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a26b7273be90df82519411a1f5d2e6052">&#9670;&nbsp;</a></span>uecho_log_is_enabled_internal()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static int uecho_log_is_enabled_internal </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>severity</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>safe</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="a4d2df940b664900483272921ac91ee92" name="a4d2df940b664900483272921ac91ee92"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a4d2df940b664900483272921ac91ee92">&#9670;&nbsp;</a></span>uecho_log_output()</h2>
 
@@ -148,6 +487,78 @@ Variables</h2></td></tr>
 
 </div>
 </div>
+<a id="aacf89d12362c0699b7551cbb67f220f4" name="aacf89d12362c0699b7551cbb67f220f4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aacf89d12362c0699b7551cbb67f220f4">&#9670;&nbsp;</a></span>uecho_log_release_handler()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static void uecho_log_release_handler </td>
+          <td>(</td>
+          <td class="paramtype">struct <a class="el" href="structHandler.html">Handler</a> *&#160;</td>
+          <td class="paramname"><em>target</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ae7c0417fd060d1f44521e224b9fb0405" name="ae7c0417fd060d1f44521e224b9fb0405"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae7c0417fd060d1f44521e224b9fb0405">&#9670;&nbsp;</a></span>uecho_log_set_jsonl_handler()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int uecho_log_set_jsonl_handler </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="log_8h.html#a17d65d7e989157dda27aa90f93d8c95b">uEchoLogJSONLHandler</a>&#160;</td>
+          <td class="paramname"><em>callback</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *&#160;</td>
+          <td class="paramname"><em>context</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="log_8h.html#a89b2d7e4ffe63ae4bfd6439490f2b480">uEchoLogContextRelease</a>&#160;</td>
+          <td class="paramname"><em>release</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>severityMask</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>shareSafeOnly</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="a842cbd33b36311898b84435bc95d8f95" name="a842cbd33b36311898b84435bc95d8f95"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a842cbd33b36311898b84435bc95d8f95">&#9670;&nbsp;</a></span>uecho_log_setlevel()</h2>
 
@@ -166,8 +577,8 @@ Variables</h2></td></tr>
 
 </div>
 </div>
-<a id="ade2fe30ad746abdf06e41c7515c1da0f" name="ade2fe30ad746abdf06e41c7515c1da0f"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ade2fe30ad746abdf06e41c7515c1da0f">&#9670;&nbsp;</a></span>uecho_log_type2string()</h2>
+<a id="af6dd8c7690e77f0c9e2d7bca4f1cce9e" name="af6dd8c7690e77f0c9e2d7bca4f1cce9e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af6dd8c7690e77f0c9e2d7bca4f1cce9e">&#9670;&nbsp;</a></span>uecho_log_target_enabled()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -176,10 +587,52 @@ Variables</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">static const char * uecho_log_type2string </td>
+          <td class="memname">static int uecho_log_target_enabled </td>
           <td>(</td>
+          <td class="paramtype">const struct <a class="el" href="structHandler.html">Handler</a> *&#160;</td>
+          <td class="paramname"><em>target</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
           <td class="paramtype">int&#160;</td>
-          <td class="paramname"><em>type</em></td><td>)</td>
+          <td class="paramname"><em>severity</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>safe</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="af3f74a092d933eee806ddd99703b3581" name="af3f74a092d933eee806ddd99703b3581"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af3f74a092d933eee806ddd99703b3581">&#9670;&nbsp;</a></span>uecho_log_utc_timestamp()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static void uecho_log_utc_timestamp </td>
+          <td>(</td>
+          <td class="paramtype">char&#160;</td>
+          <td class="paramname"><em>output</em>[21]</td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -192,9 +645,45 @@ Variables</h2></td></tr>
 
 </div>
 </div>
+<a id="a05b64bdb0f1a7d871497006cfada16d8" name="a05b64bdb0f1a7d871497006cfada16d8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a05b64bdb0f1a7d871497006cfada16d8">&#9670;&nbsp;</a></span>uecho_log_utf8_width()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static size_t uecho_log_utf8_width </td>
+          <td>(</td>
+          <td class="paramtype">const unsigned char *&#160;</td>
+          <td class="paramname"><em>bytes</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t&#160;</td>
+          <td class="paramname"><em>remaining</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <h2 class="groupheader">Variable Documentation</h2>
-<a id="a91e7335382ee65ea54588cda28fc194f" name="a91e7335382ee65ea54588cda28fc194f"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a91e7335382ee65ea54588cda28fc194f">&#9670;&nbsp;</a></span>logDebugS</h2>
+<a id="add0e32bb60da7d936997f8d8f87c9076" name="add0e32bb60da7d936997f8d8f87c9076"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#add0e32bb60da7d936997f8d8f87c9076">&#9670;&nbsp;</a></span>insideHandler</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -203,7 +692,7 @@ Variables</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">const char* logDebugS = <a class="el" href="__log_8h.html#a9b1360d0c0bb8f842a202b7f44295949">UECHO_LOG_DEBUG_S</a></td>
+          <td class="memname"><a class="el" href="log_8c.html#a1756b6c58e9fd9725af41bca9bf31a3a">LOG_THREAD_LOCAL</a> int insideHandler</td>
         </tr>
       </table>
   </td>
@@ -215,8 +704,8 @@ Variables</h2></td></tr>
 
 </div>
 </div>
-<a id="ad21db43d8eafd0572d11051078768434" name="ad21db43d8eafd0572d11051078768434"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ad21db43d8eafd0572d11051078768434">&#9670;&nbsp;</a></span>logErrorS</h2>
+<a id="a2a5b7d8eff7f31db269edda2116af6a3" name="a2a5b7d8eff7f31db269edda2116af6a3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2a5b7d8eff7f31db269edda2116af6a3">&#9670;&nbsp;</a></span>legacyLevel</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -225,7 +714,7 @@ Variables</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">const char* logErrorS = <a class="el" href="__log_8h.html#a49343090fd9faa60f8ca55d50ca468a8">UECHO_LOG_ERROR_S</a></td>
+          <td class="memname"><a class="el" href="log_8h.html#ae3f414b23a15e3e65aa2eb72dceaabe7">uEchoLogLevel</a> legacyLevel = <a class="el" href="log_8h.html#ae3f414b23a15e3e65aa2eb72dceaabe7aa9519589ac9f9c9623d1870b1d897df2">UECHO_LOG_NONE</a></td>
         </tr>
       </table>
   </td>
@@ -237,8 +726,8 @@ Variables</h2></td></tr>
 
 </div>
 </div>
-<a id="abecd9d5a93a7a1b9a25b54b6ffddf78b" name="abecd9d5a93a7a1b9a25b54b6ffddf78b"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#abecd9d5a93a7a1b9a25b54b6ffddf78b">&#9670;&nbsp;</a></span>logInfoS</h2>
+<a id="a30047bcfe52a18b75cc67967fcb999db" name="a30047bcfe52a18b75cc67967fcb999db"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a30047bcfe52a18b75cc67967fcb999db">&#9670;&nbsp;</a></span>logMutex</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -247,7 +736,7 @@ Variables</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">const char* logInfoS = <a class="el" href="__log_8h.html#a030340e1cdcd38302771aafb2a326728">UECHO_LOG_INFO_S</a></td>
+          <td class="memname">pthread_mutex_t logMutex = PTHREAD_MUTEX_INITIALIZER</td>
         </tr>
       </table>
   </td>
@@ -259,8 +748,8 @@ Variables</h2></td></tr>
 
 </div>
 </div>
-<a id="a718e27f90ff60d8270ef17457c1f81e7" name="a718e27f90ff60d8270ef17457c1f81e7"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a718e27f90ff60d8270ef17457c1f81e7">&#9670;&nbsp;</a></span>logLevel</h2>
+<a id="aa9a43d6095b0e88df7c5afbe470f968d" name="aa9a43d6095b0e88df7c5afbe470f968d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa9a43d6095b0e88df7c5afbe470f968d">&#9670;&nbsp;</a></span>targets</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -269,29 +758,7 @@ Variables</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="log_8h.html#ae3f414b23a15e3e65aa2eb72dceaabe7">uEchoLogLevel</a> logLevel = <a class="el" href="log_8h.html#ae3f414b23a15e3e65aa2eb72dceaabe7aa9519589ac9f9c9623d1870b1d897df2">UECHO_LOG_NONE</a></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">static</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="a9d2a5a747b995ae3d66504cbea07861e" name="a9d2a5a747b995ae3d66504cbea07861e"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a9d2a5a747b995ae3d66504cbea07861e">&#9670;&nbsp;</a></span>logWarningS</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">const char* logWarningS = <a class="el" href="__log_8h.html#ae75ad62091b73631620f19ca8d59d9ee">UECHO_LOG_WARN_S</a></td>
+          <td class="memname">struct <a class="el" href="structHandler.html">Handler</a>* targets</td>
         </tr>
       </table>
   </td>

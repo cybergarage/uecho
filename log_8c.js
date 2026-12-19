@@ -1,11 +1,26 @@
 var log_8c =
 [
+    [ "Handler", "structHandler.html", "structHandler" ],
+    [ "LOG_THREAD_LOCAL", "log_8c.html#a1756b6c58e9fd9725af41bca9bf31a3a", null ],
+    [ "UECHO_LOG_LOCK", "log_8c.html#ac500fc2c46c87584ac9d79ef51a2c383", null ],
+    [ "UECHO_LOG_UNLOCK", "log_8c.html#a22cead9e1e974cb2c18dcd80617c58a4", null ],
+    [ "uecho_log_add_target", "log_8c.html#a6b4bbc299e2852af4c1ed96292945123", null ],
+    [ "uecho_log_clear_targets", "log_8c.html#aaff4d3fdb5bf9c92841cf87908f51a50", null ],
+    [ "uecho_log_close_file", "log_8c.html#aa205be60114f189f1b51945475431198", null ],
+    [ "uecho_log_emit_line", "log_8c.html#ab972527c1064d33ba5fcbc06747e395e", null ],
+    [ "uecho_log_escape_message", "log_8c.html#adb5cd718506215a6ba10efa5b626f943", null ],
+    [ "uecho_log_file_line", "log_8c.html#a80dc0f35631b57918f194102fca38a80", null ],
+    [ "uecho_log_is_enabled", "log_8c.html#a1f6bbdc7d5f244c03c4936a63938ca1d", null ],
+    [ "uecho_log_is_enabled_internal", "log_8c.html#a26b7273be90df82519411a1f5d2e6052", null ],
     [ "uecho_log_output", "log_8c.html#a4d2df940b664900483272921ac91ee92", null ],
+    [ "uecho_log_release_handler", "log_8c.html#aacf89d12362c0699b7551cbb67f220f4", null ],
+    [ "uecho_log_set_jsonl_handler", "log_8c.html#ae7c0417fd060d1f44521e224b9fb0405", null ],
     [ "uecho_log_setlevel", "log_8c.html#a842cbd33b36311898b84435bc95d8f95", null ],
-    [ "uecho_log_type2string", "log_8c.html#ade2fe30ad746abdf06e41c7515c1da0f", null ],
-    [ "logDebugS", "log_8c.html#a91e7335382ee65ea54588cda28fc194f", null ],
-    [ "logErrorS", "log_8c.html#ad21db43d8eafd0572d11051078768434", null ],
-    [ "logInfoS", "log_8c.html#abecd9d5a93a7a1b9a25b54b6ffddf78b", null ],
-    [ "logLevel", "log_8c.html#a718e27f90ff60d8270ef17457c1f81e7", null ],
-    [ "logWarningS", "log_8c.html#a9d2a5a747b995ae3d66504cbea07861e", null ]
+    [ "uecho_log_target_enabled", "log_8c.html#af6dd8c7690e77f0c9e2d7bca4f1cce9e", null ],
+    [ "uecho_log_utc_timestamp", "log_8c.html#af3f74a092d933eee806ddd99703b3581", null ],
+    [ "uecho_log_utf8_width", "log_8c.html#a05b64bdb0f1a7d871497006cfada16d8", null ],
+    [ "insideHandler", "log_8c.html#add0e32bb60da7d936997f8d8f87c9076", null ],
+    [ "legacyLevel", "log_8c.html#a2a5b7d8eff7f31db269edda2116af6a3", null ],
+    [ "logMutex", "log_8c.html#a30047bcfe52a18b75cc67967fcb999db", null ],
+    [ "targets", "log_8c.html#aa9a43d6095b0e88df7c5afbe470f968d", null ]
 ];

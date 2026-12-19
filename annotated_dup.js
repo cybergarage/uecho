@@ -1,6 +1,7 @@
 var annotated_dup =
 [
     [ "_uEchoList", "struct__uEchoList.html", null ],
+    [ "Handler", "structHandler.html", "structHandler" ],
     [ "uEchoClass", "structuEchoClass.html", "structuEchoClass" ],
     [ "UEchoCond", "structUEchoCond.html", "structUEchoCond" ],
     [ "UEchoController", "structUEchoController.html", "structUEchoController" ],
