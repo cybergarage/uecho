@@ -25,6 +25,23 @@ BOOST_AUTO_TEST_CASE(ServerTest)
   uecho_server_delete(server);
 }
 
+BOOST_AUTO_TEST_CASE(ServerRestartsWithIdleReceivers)
+{
+  uEchoServer* server = uecho_server_new();
+
+  BOOST_REQUIRE(server);
+  BOOST_REQUIRE(uecho_server_start(server));
+  // Allow the idle multicast and unicast workers to enter receive.
+  uecho_sleep(50);
+  BOOST_REQUIRE(uecho_server_start(server));
+  BOOST_CHECK(uecho_server_isrunning(server));
+  uecho_sleep(50);
+  BOOST_REQUIRE(uecho_server_stop(server));
+  BOOST_CHECK(!uecho_server_isrunning(server));
+
+  BOOST_REQUIRE(uecho_server_delete(server));
+}
+
 BOOST_AUTO_TEST_CASE(UdpServerTest)
 {
   uEchoNetworkInterfaceList* netIfList = uecho_net_interfacelist_new();

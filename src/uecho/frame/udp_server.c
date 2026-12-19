@@ -88,6 +88,10 @@ bool uecho_udp_server_open(uEchoUdpServer* server, const char* bindAddr)
 
 #if defined(ESP_PLATFORM)
   if (!uecho_socket_settimeout(server->socket, UECHO_SERVER_RECV_TIMEOUT_SEC)) {
+#elif !defined(WIN32)
+  if (!uecho_socket_setreceivetimeout(server->socket, UECHO_SERVER_RECV_TIMEOUT_SEC)) {
+#endif
+#if !defined(WIN32)
     uecho_udp_server_close(server);
     return false;
   }
@@ -231,9 +235,13 @@ bool uecho_udp_server_stop(uEchoUdpServer* server)
   if (!server->thread)
     return true;
 
-  /* Close the descriptor to wake the worker, but free the socket only after the worker has stopped. */
+#if defined(WIN32)
   if (server->socket)
     uecho_socket_close(server->socket);
+#endif
+  /* On POSIX, the receive timeout wakes an idle worker. Keep the socket
+   * intact until the worker has stopped; closing from another thread need
+   * not interrupt a blocked recvfrom. */
   uecho_thread_stop(server->thread);
   uecho_thread_delete(server->thread);
   server->thread = NULL;
