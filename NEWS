@@ -13,7 +13,8 @@ Changes since the published 1.4.4 release
   Metadata does not imply a device supports the property or permit writes;
   complex schemas remain outside the generic scalar codec.
 - Stop and join discovery receivers before releasing cached nodes when the
-  controller restarts (#31).
+  controller restarts (#31). Bound idle POSIX receives so restart does not
+  depend on an incoming datagram to finish (#35).
 - Route log records through runtime-filtered JSON Lines handlers for stdout,
   stderr, file and application callbacks (#33). Existing logging calls now
   emit JSON Lines rather than plain text. Raw messages and packet dumps are

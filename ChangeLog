@@ -2,7 +2,7 @@
 	* v1.5.0
 	* Improve discovery with startup notifications, route-bound unicast and looped-reply filtering (#26–#28).
 	* Expose normalized and localized MRA scalar metadata, exact state encoding and typed protocol fields (#29–#31).
-	* Join discovery receivers before resetting discovered nodes on restart (#31).
+	* Join discovery receivers before resetting discovered nodes on restart (#31). Bound idle POSIX receives during shutdown (#35).
 	* Emit runtime-filtered JSON Lines to console, file and application logging handlers (#33).
 
 2026-10-31 Satoshi Konno <skonno@cybergarage.org>
