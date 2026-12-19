@@ -1,5 +1,6 @@
 var device__super__class_8c =
 [
+    [ "uecho_decode_device_standard_release", "device__super__class_8c.html#adb3da1cdf42c6e1daf19a1a3d04438f8", null ],
     [ "uecho_device_addmandatoryproperties", "device__super__class_8c.html#a61f6ca7aef295f678a1f9fd10f4a91de", null ],
     [ "uecho_device_getinstallationlocation", "device__super__class_8c.html#aae6754b0c7744e5069acd9eb46adee6a", null ],
     [ "uecho_device_getmanufacturercode", "device__super__class_8c.html#a992530cfa257cf55169e1d25227fa90c", null ],

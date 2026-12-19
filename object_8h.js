@@ -17,6 +17,10 @@ var object_8h =
       [ "uEchoObjectSetPropertyMapMaxLen", "object_8h.html#a2cc8cb03891ab5f78b42a76bbb9fe209aea1a539b7aa9045b5111ee6d2d87d25c", null ],
       [ "uEchoObjectGetPropertyMapMaxLen", "object_8h.html#a2cc8cb03891ab5f78b42a76bbb9fe209ac1b53fa01113779876df106de453de75", null ]
     ] ],
+    [ "uecho_decode_manufacturer_code", "object_8h.html#ae6bf449667be76e0028c4e3b7321ceea", null ],
+    [ "uecho_eoj_getclasscode", "object_8h.html#a12c691ded7aaa0d15133126648471122", null ],
+    [ "uecho_eoj_getinstancecode", "object_8h.html#af63e86624efcff578bfcee4e28e14750", null ],
+    [ "uecho_eoj_isconcrete", "object_8h.html#a9d237279e67cce212ddcb8b9443f94a4", null ],
     [ "uecho_object_addproperty", "object_8h.html#a27c62ece36b7ac60fbdcf1025b12cba5", null ],
     [ "uecho_object_announcemessage", "object_8h.html#a37fab1c9649967383e353996faa96797", null ],
     [ "uecho_object_clearproperties", "object_8h.html#a22d14688139df33d669cab2842b4f696", null ],

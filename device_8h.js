@@ -52,6 +52,7 @@ var device_8h =
       [ "uEchoDeviceSetPropertyMapSize", "device_8h.html#a4afc32f29927a6b3361c6b37e6f5cbbfa5c6580cc7d3b0613a58b35aa5c4f7309", null ],
       [ "uEchoDeviceGetPropertyMapSize", "device_8h.html#a4afc32f29927a6b3361c6b37e6f5cbbfaa7a8e52ab47590238bc52863813a421d", null ]
     ] ],
+    [ "uecho_decode_device_standard_release", "device_8h.html#adb3da1cdf42c6e1daf19a1a3d04438f8", null ],
     [ "uecho_device_addmandatoryproperties", "device_8h.html#a61f6ca7aef295f678a1f9fd10f4a91de", null ],
     [ "uecho_device_getinstallationlocation", "device_8h.html#aae6754b0c7744e5069acd9eb46adee6a", null ],
     [ "uecho_device_getmanufacturercode", "device_8h.html#a992530cfa257cf55169e1d25227fa90c", null ],

@@ -1,5 +1,8 @@
 var object_8c =
 [
+    [ "uecho_eoj_getclasscode", "object_8c.html#a12c691ded7aaa0d15133126648471122", null ],
+    [ "uecho_eoj_getinstancecode", "object_8c.html#af63e86624efcff578bfcee4e28e14750", null ],
+    [ "uecho_eoj_isconcrete", "object_8c.html#a9d237279e67cce212ddcb8b9443f94a4", null ],
     [ "uecho_object_addmissingobjectproperties", "object_8c.html#aab4c0a40d0705721ba6e03197ec7a9d4", null ],
     [ "uecho_object_addproperty", "object_8c.html#a27c62ece36b7ac60fbdcf1025b12cba5", null ],
     [ "uecho_object_addstandardobjectproperties", "object_8c.html#a1bfc2cfc6b2801819fa5c988b5f9f076", null ],

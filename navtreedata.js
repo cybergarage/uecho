@@ -26,7 +26,7 @@ var NAVTREE =
 [
   [ "uEcho for C", "index.html", [
     [ "Overview", "index.html", [
-      [ "What is uEcho?", "index.html#autotoc_md75", null ]
+      [ "What is uEcho?", "index.html#autotoc_md76", null ]
     ] ],
     [ "Inside of uEcho Controller", "md_doc_controller_inside.html", [
       [ "Node Profile Object", "md_doc_controller_inside.html#autotoc_md1", null ],
@@ -117,15 +117,16 @@ var NAVTREE =
       [ "SwiftUI sample", "md_doc_objc.html#autotoc_md70", null ],
       [ "Standard metadata (additive API)", "md_doc_objc.html#autotoc_md71", [
         [ "Optional value schemas", "md_doc_objc.html#autotoc_md72", null ],
-        [ "Localized MRA names and exact state tokens", "md_doc_objc.html#autotoc_md73", null ]
+        [ "Localized MRA names and exact state tokens", "md_doc_objc.html#autotoc_md73", null ],
+        [ "Typed protocol metadata", "md_doc_objc.html#autotoc_md74", null ]
       ] ]
     ] ],
     [ "Building and Installation", "md_doc_setup.html", [
-      [ "Homebrew (macOS, Linux)", "md_doc_setup.html#autotoc_md77", null ],
-      [ "Installing from Source", "md_doc_setup.html#autotoc_md78", [
-        [ "Standard object database", "md_doc_setup.html#autotoc_md79", null ]
+      [ "Homebrew (macOS, Linux)", "md_doc_setup.html#autotoc_md78", null ],
+      [ "Installing from Source", "md_doc_setup.html#autotoc_md79", [
+        [ "Standard object database", "md_doc_setup.html#autotoc_md80", null ]
       ] ],
-      [ "ESP32 (ESP-IDF)", "md_doc_setup.html#autotoc_md80", null ]
+      [ "ESP32 (ESP-IDF)", "md_doc_setup.html#autotoc_md81", null ]
     ] ],
     [ "Data Structures", "annotated.html", [
       [ "Data Structures", "annotated.html", "annotated_dup" ],
@@ -153,16 +154,16 @@ var NAVTREEINDEX =
 [
 "__class_8h.html",
 "controller_8c.html#a8afad51a5b193c55d9a333cc027494d6",
-"include_2uecho_2message_8h.html#a9e7d7181ccf0810ff085b948dbb03930",
-"manufacture_8c.html#a700445e995e2e13541aea19cca4eb908",
-"node_8c.html#a150beef4f87d03b73b30e865b931f63b",
-"objects__mra_8c.html#a021e358f26d4833615e1d47c0d60477c",
-"objects__mra_8c.html#a4767756179943f742ca29c894a39943c",
-"objects__mra_8c.html#a8f1424377c9d4d8c20913e027c108d41",
-"objects__mra_8c.html#ad3c201316dfbf2ed54b38d0a23603283",
-"property_8c.html#acd9d073aca1303c6db3a285d12b33249",
-"src_2uecho_2frame_2message_8h.html#a9d96f518e1135da0bb5ebb7a98bfa440",
-"structUEchoServer.html#a7a3d39de902344783f7ece21ce10193c"
+"include_2uecho_2message_8h.html#a8b14a76299bbdbab73cea6f2ba817256",
+"manufacture_8c.html#a578ac96f3cca2480e70175abc376f72f",
+"net__function_8c.html#aed868e1482919ec6195ef72744419fe9",
+"object__super__class_8c.html#aeb4e490e2b1cbed2a745e8a6f55b4492",
+"objects__mra_8c.html#a453a3cae1e12b61bfd46cefde79d5117",
+"objects__mra_8c.html#a8c8f1cbb7d6da36a295e6ebaa99d19f1",
+"objects__mra_8c.html#acfc44e909b0bf6cbf19b0a04d5157ce6",
+"property_8c.html#a943d91e6e8d096a31dc29e43fcc4ca3a",
+"src_2uecho_2frame_2message_8h.html#a0b20961d49fba6583049ebd47a06052d",
+"structUEchoObject.html#a7452d05a2523e85c92060b0320feb3ee"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronisation';
