@@ -20,6 +20,25 @@
 static void uecho_sig_handler(int sign);
 #endif
 
+/* The owner thread signals stop while the worker polls this flag. */
+static void uecho_thread_setrunnable(uEchoThread* thread, bool runnable)
+{
+#if defined(WIN32)
+  thread->runnableFlag = runnable;
+#else
+  __atomic_store_n(&thread->runnableFlag, runnable, __ATOMIC_RELAXED);
+#endif
+}
+
+static bool uecho_thread_getrunnable(uEchoThread* thread)
+{
+#if defined(WIN32)
+  return thread->runnableFlag;
+#else
+  return __atomic_load_n(&thread->runnableFlag, __ATOMIC_RELAXED);
+#endif
+}
+
 /****************************************
  * Thread Function
  ****************************************/
@@ -86,7 +105,7 @@ uEchoThread* uecho_thread_new(void)
 
   uecho_list_node_init((uEchoList*)thread);
 
-  thread->runnableFlag = false;
+  uecho_thread_setrunnable(thread, false);
   thread->action = NULL;
   thread->userData = NULL;
 #if !defined(WIN32)
@@ -112,7 +131,7 @@ bool uecho_thread_delete(uEchoThread* thread)
   /* Also joins a worker whose action already returned without an explicit stop. */
   uecho_thread_stop(thread);
 #else
-  if (thread->runnableFlag == true) {
+  if (uecho_thread_isrunnable(thread)) {
     uecho_thread_stop(thread);
   }
 #endif
@@ -133,7 +152,7 @@ bool uecho_thread_start(uEchoThread* thread)
   if (!thread)
     return false;
 
-  thread->runnableFlag = true;
+  uecho_thread_setrunnable(thread, true);
 
 #if defined(WIN32)
   thread->hThread = CreateThread(NULL, 0, Win32ThreadProc, (LPVOID)thread, 0, &thread->threadID);
@@ -142,23 +161,23 @@ bool uecho_thread_start(uEchoThread* thread)
   if (thread->joinable) {
     /* Reap a previous run before reusing this object. */
     uecho_thread_stop(thread);
-    thread->runnableFlag = true;
+    uecho_thread_setrunnable(thread, true);
   }
 
   if (pthread_attr_init(&threadAttr) != 0) {
-    thread->runnableFlag = false;
+    uecho_thread_setrunnable(thread, false);
     return false;
   }
 
   /* Keep workers joinable so stop() can wait before their objects are freed. */
   if ((pthread_attr_setdetachstate(&threadAttr, PTHREAD_CREATE_JOINABLE) != 0) || (pthread_attr_setstacksize(&threadAttr, UECHO_THREAD_STACK_SIZE) != 0)) {
-    thread->runnableFlag = false;
+    uecho_thread_setrunnable(thread, false);
     pthread_attr_destroy(&threadAttr);
     return false;
   }
 
   if (pthread_create(&thread->pThread, &threadAttr, posix_thread_proc, thread) != 0) {
-    thread->runnableFlag = false;
+    uecho_thread_setrunnable(thread, false);
     pthread_attr_destroy(&threadAttr);
     return false;
   }
@@ -169,23 +188,23 @@ bool uecho_thread_start(uEchoThread* thread)
   if (thread->joinable) {
     /* Reap a previous run before reusing this object. */
     uecho_thread_stop(thread);
-    thread->runnableFlag = true;
+    uecho_thread_setrunnable(thread, true);
   }
 
   if (pthread_attr_init(&threadAttr) != 0) {
-    thread->runnableFlag = false;
+    uecho_thread_setrunnable(thread, false);
     return false;
   }
 
   /* Keep workers joinable so stop() can wait before their objects are freed. */
   if (pthread_attr_setdetachstate(&threadAttr, PTHREAD_CREATE_JOINABLE) != 0) {
-    thread->runnableFlag = false;
+    uecho_thread_setrunnable(thread, false);
     pthread_attr_destroy(&threadAttr);
     return false;
   }
 
   if (pthread_create(&thread->pThread, &threadAttr, posix_thread_proc, thread) != 0) {
-    thread->runnableFlag = false;
+    uecho_thread_setrunnable(thread, false);
     pthread_attr_destroy(&threadAttr);
     return false;
   }
@@ -206,7 +225,7 @@ bool uecho_thread_stop(uEchoThread* thread)
     return false;
 
 #if defined(ESP_PLATFORM)
-  thread->runnableFlag = false;
+  uecho_thread_setrunnable(thread, false);
   if (thread->joinable) {
     thread->joinable = false;
     if (thread->task == xTaskGetCurrentTaskHandle()) {
@@ -219,14 +238,14 @@ bool uecho_thread_stop(uEchoThread* thread)
     thread->task = NULL;
   }
 #elif defined(WIN32)
-  if (thread->runnableFlag == true) {
-    thread->runnableFlag = false;
+  if (uecho_thread_isrunnable(thread)) {
+    uecho_thread_setrunnable(thread, false);
     TerminateThread(thread->hThread, 0);
     WaitForSingleObject(thread->hThread, INFINITE);
   }
 #else
   /* Workers poll runnableFlag and wake at least every receive timeout, so join is bounded. */
-  thread->runnableFlag = false;
+  uecho_thread_setrunnable(thread, false);
   if (thread->joinable) {
     thread->joinable = false;
     if (pthread_equal(thread->pThread, pthread_self())) {
@@ -265,7 +284,7 @@ bool uecho_thread_isrunnable(uEchoThread* thread)
   pthread_testcancel();
 #endif
 
-  return thread->runnableFlag;
+  return uecho_thread_getrunnable(thread);
 }
 
 /****************************************
@@ -277,7 +296,7 @@ bool uecho_thread_isrunning(uEchoThread* thread)
   if (!thread)
     return false;
 
-  return thread->runnableFlag;
+  return uecho_thread_getrunnable(thread);
 }
 
 /****************************************

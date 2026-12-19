@@ -794,6 +794,18 @@ bool uecho_socket_settimeout(uEchoSocket* sock, int sec)
   return (sockOptRet == 0) ? true : false;
 }
 
+#if !defined(WIN32) && !defined(ESP_PLATFORM)
+/* Configure only receive; existing UDP send behavior doesn't change. */
+bool uecho_socket_setreceivetimeout(uEchoSocket* sock, int sec)
+{
+  if (!sock)
+    return false;
+
+  struct timeval timeout = { .tv_sec = sec, .tv_usec = 0 };
+  return setsockopt(sock->id, SOL_SOCKET, SO_RCVTIMEO, (const char*)&timeout, sizeof(timeout)) == 0;
+}
+#endif
+
 /****************************************
  * uecho_socket_joingroup
  ****************************************/

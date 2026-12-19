@@ -18,7 +18,7 @@
 #include <uecho/util/list.h>
 #include <uecho/util/thread.h>
 
-#if defined(ESP_PLATFORM)
+#if !defined(WIN32)
 #include <errno.h>
 #endif
 
@@ -26,8 +26,8 @@
 extern "C" {
 #endif
 
-#if defined(ESP_PLATFORM)
-/* Receive timeout that lets ESP-IDF workers observe stop requests and be joined. */
+#if !defined(WIN32)
+/* POSIX UDP receive must return periodically so an idle worker can join. */
 #define UECHO_SERVER_RECV_TIMEOUT_SEC 1
 #define uecho_server_isrecvtimeout(len) ((len < 0) && ((errno == EAGAIN) || (errno == EWOULDBLOCK)))
 #else
