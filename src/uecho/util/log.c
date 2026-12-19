@@ -24,17 +24,18 @@
 
 #if defined(WIN32) && !defined(WINCE)
 static SRWLOCK logMutex = SRWLOCK_INIT;
-#define LOG_LOCK() AcquireSRWLockExclusive(&logMutex)
-#define LOG_UNLOCK() ReleaseSRWLockExclusive(&logMutex)
+#define UECHO_LOG_LOCK() AcquireSRWLockExclusive(&logMutex)
+#define UECHO_LOG_UNLOCK() ReleaseSRWLockExclusive(&logMutex)
 #elif defined(WINCE) || defined(BTRON) || defined(ITRON) || defined(TENGINE)
 #include <stdatomic.h>
 static atomic_flag logMutex = ATOMIC_FLAG_INIT;
-static void LOG_LOCK(void) { while (atomic_flag_test_and_set(&logMutex)) {} }
-#define LOG_UNLOCK() atomic_flag_clear(&logMutex)
+static void uecho_log_lock(void) { while (atomic_flag_test_and_set(&logMutex)) {} }
+#define UECHO_LOG_LOCK() uecho_log_lock()
+#define UECHO_LOG_UNLOCK() atomic_flag_clear(&logMutex)
 #else
 static pthread_mutex_t logMutex = PTHREAD_MUTEX_INITIALIZER;
-#define LOG_LOCK() pthread_mutex_lock(&logMutex)
-#define LOG_UNLOCK() pthread_mutex_unlock(&logMutex)
+#define UECHO_LOG_LOCK() pthread_mutex_lock(&logMutex)
+#define UECHO_LOG_UNLOCK() pthread_mutex_unlock(&logMutex)
 #endif
 
 #if defined(_MSC_VER)
@@ -60,18 +61,18 @@ static uEchoLogLevel legacyLevel = UECHO_LOG_NONE;
 
 void uecho_log_setlevel(uEchoLogLevel level)
 {
-  LOG_LOCK();
+  UECHO_LOG_LOCK();
   legacyLevel = level;
-  LOG_UNLOCK();
+  UECHO_LOG_UNLOCK();
 }
 
-static void release_handler(struct Handler* target)
+static void uecho_log_release_handler(struct Handler* target)
 {
   if (!target)
     return;
-  LOG_LOCK();
+  UECHO_LOG_LOCK();
   unsigned remaining = --target->refs;
-  LOG_UNLOCK();
+  UECHO_LOG_UNLOCK();
   if (!remaining) {
     if (target->release)
       target->release(target->context);
@@ -95,7 +96,7 @@ int uecho_log_set_jsonl_handler(uEchoLogJSONLHandler callback, void* context,
     target->mask = severityMask;
     target->safeOnly = shareSafeOnly;
   }
-  LOG_LOCK();
+  UECHO_LOG_LOCK();
   struct Handler** link = &targets;
   while (*link && (*link)->fileName)
     link = &(*link)->next;
@@ -106,39 +107,39 @@ int uecho_log_set_jsonl_handler(uEchoLogJSONLHandler callback, void* context,
     target->next = targets;
     targets = target;
   }
-  LOG_UNLOCK();
-  release_handler(previous);
+  UECHO_LOG_UNLOCK();
+  uecho_log_release_handler(previous);
   return 1;
 }
 
-static int target_enabled(const struct Handler* target, int severity, int safe)
+static int uecho_log_target_enabled(const struct Handler* target, int severity, int safe)
 {
   return severity && (severity & target->mask) == severity
       && (safe || !target->safeOnly) && (!insideHandler || target->fileName);
 }
 
-static int log_is_enabled(int severity, int safe)
+static int uecho_log_is_enabled_internal(int severity, int safe)
 {
-  LOG_LOCK();
+  UECHO_LOG_LOCK();
   int enabled = severity > 0 && severity <= (int)legacyLevel;
   for (struct Handler* target = targets; target && !enabled; target = target->next)
-    enabled = target_enabled(target, severity, safe);
-  LOG_UNLOCK();
+    enabled = uecho_log_target_enabled(target, severity, safe);
+  UECHO_LOG_UNLOCK();
   return enabled;
 }
 
 int uecho_log_is_enabled(int severity)
 {
-  return log_is_enabled(severity, 0);
+  return uecho_log_is_enabled_internal(severity, 0);
 }
 
-static void file_line(const char* line, size_t size, void* context)
+static void uecho_log_file_line(const char* line, size_t size, void* context)
 {
   (void)size;
   fputs(line, context);
 }
 
-static void close_file(void* context)
+static void uecho_log_close_file(void* context)
 {
   fclose(context);
 }
@@ -157,11 +158,11 @@ int uecho_log_add_target(const char* name, int mask)
     return -1;
   }
   memcpy(target->fileName, name, nameLength);
-  LOG_LOCK();
+  UECHO_LOG_LOCK();
   for (struct Handler* old = targets; old; old = old->next) {
     if (old->fileName && strcmp(name, old->fileName) == 0) {
       old->mask |= mask;
-      LOG_UNLOCK();
+      UECHO_LOG_UNLOCK();
       free(target->fileName);
       free(target);
       return 1;
@@ -169,25 +170,25 @@ int uecho_log_add_target(const char* name, int mask)
   }
   FILE* file = strcmp(name, "stdout") == 0 ? stdout : strcmp(name, "stderr") == 0 ? stderr : fopen(name, "w");
   if (!file) {
-    LOG_UNLOCK();
+    UECHO_LOG_UNLOCK();
     free(target->fileName);
     free(target);
     return -1;
   }
   target->context = file;
-  target->callback = file_line;
-  target->release = (file == stdout || file == stderr) ? NULL : close_file;
+  target->callback = uecho_log_file_line;
+  target->release = (file == stdout || file == stderr) ? NULL : uecho_log_close_file;
   target->refs = 1;
   target->mask = mask;
   target->next = targets;
   targets = target;
-  LOG_UNLOCK();
+  UECHO_LOG_UNLOCK();
   return 1;
 }
 
 int uecho_log_clear_targets(void)
 {
-  LOG_LOCK();
+  UECHO_LOG_LOCK();
   struct Handler* removed = NULL;
   legacyLevel = UECHO_LOG_NONE;
   struct Handler** link = &targets;
@@ -201,44 +202,44 @@ int uecho_log_clear_targets(void)
     target->next = removed;
     removed = target;
   }
-  LOG_UNLOCK();
+  UECHO_LOG_UNLOCK();
   while (removed) {
     struct Handler* next = removed->next;
-    release_handler(removed);
+    uecho_log_release_handler(removed);
     removed = next;
   }
   return 1;
 }
 
-static void utc_timestamp(char output[21])
+static void uecho_log_utc_timestamp(char output[21])
 {
   time_t now = time(NULL);
-  LOG_LOCK();
+  UECHO_LOG_LOCK();
   struct tm* tm = gmtime(&now);
   if (!tm || !strftime(output, 21, "%Y-%m-%dT%H:%M:%SZ", tm))
     memcpy(output, "1970-01-01T00:00:00Z", 21);
-  LOG_UNLOCK();
+  UECHO_LOG_UNLOCK();
 }
 
-static void emit_line(int severity, int safe, const char* line)
+static void uecho_log_emit_line(int severity, int safe, const char* line)
 {
   struct Handler* local[8];
   struct Handler** captured = local;
   size_t count = 0;
-  LOG_LOCK();
+  UECHO_LOG_LOCK();
   for (struct Handler* target = targets; target; target = target->next)
-    if (target_enabled(target, severity, safe))
+    if (uecho_log_target_enabled(target, severity, safe))
       ++count;
   if (count > sizeof(local) / sizeof(*local)) {
     captured = calloc(count, sizeof(*captured));
     if (!captured) {
-      LOG_UNLOCK();
+      UECHO_LOG_UNLOCK();
       return;
     }
   }
   size_t next = 0;
   for (struct Handler* target = targets; target; target = target->next) {
-    if (target_enabled(target, severity, safe)) {
+    if (uecho_log_target_enabled(target, severity, safe)) {
       ++target->refs;
       captured[next++] = target;
     }
@@ -247,10 +248,10 @@ static void emit_line(int severity, int safe, const char* line)
   for (size_t index = 0; index < count && useLegacy; ++index)
     if (captured[index]->fileName && captured[index]->context == stdout)
       useLegacy = 0;
-  LOG_UNLOCK();
+  UECHO_LOG_UNLOCK();
   size_t length = strlen(line);
   if (useLegacy)
-    file_line(line, length, stdout);
+    uecho_log_file_line(line, length, stdout);
   for (size_t index = 0; index < count; ++index) {
     struct Handler* target = captured[index];
     int previous = insideHandler;
@@ -258,13 +259,13 @@ static void emit_line(int severity, int safe, const char* line)
       insideHandler = 1;
     target->callback(line, length, target->context);
     insideHandler = previous;
-    release_handler(target);
+    uecho_log_release_handler(target);
   }
   if (captured != local)
     free(captured);
 }
 
-static size_t utf8_width(const unsigned char* bytes, size_t remaining)
+static size_t uecho_log_utf8_width(const unsigned char* bytes, size_t remaining)
 {
   unsigned char c = bytes[0];
   size_t width = c >= 0xC2 && c <= 0xDF ? 2 :
@@ -281,7 +282,7 @@ static size_t utf8_width(const unsigned char* bytes, size_t remaining)
 }
 
 /* Input bounded to MAX_LOG_BUF-1; output requires 6x that plus NUL. */
-static void escape_message(char* output, const unsigned char* bytes, size_t count)
+static void uecho_log_escape_message(char* output, const unsigned char* bytes, size_t count)
 {
   static const char hex[] = "0123456789abcdef";
   const unsigned char* end = bytes + count;
@@ -300,7 +301,7 @@ static void escape_message(char* output, const unsigned char* bytes, size_t coun
       *output++ = (char)c;
     }
     else {
-      size_t width = utf8_width(bytes, (size_t)(end - bytes));
+      size_t width = uecho_log_utf8_width(bytes, (size_t)(end - bytes));
       if (width) {
         memcpy(output, bytes, width);
         output += width;
@@ -340,14 +341,14 @@ void uecho_log_output(int severity, const char* file, int lineN, const char* fun
   if (count >= MAX_LOG_BUF)
     count = MAX_LOG_BUF - 1;
 
-  utc_timestamp(timestamp);
+  uecho_log_utc_timestamp(timestamp);
   int prefix = snprintf(json, jsonCapacity,
       "{\"schema_version\":1,\"timestamp\":\"%s\",\"severity\":%d,\"event\":\"message\",\"message\":\"",
       timestamp, severity);
   if (prefix > 0 && prefix < 128) {
-    escape_message(json + prefix, (const unsigned char*)message, count);
+    uecho_log_escape_message(json + prefix, (const unsigned char*)message, count);
     strcat(json, "\"}\n");
-    emit_line(severity, 0, json);
+    uecho_log_emit_line(severity, 0, json);
   }
   free(storage);
 }

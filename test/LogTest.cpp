@@ -50,7 +50,7 @@ struct LogSink {
   int releases = 0;
 };
 
-void captureJSONL(const char* line, size_t size, void* context)
+void uecho_log_test_capture_jsonl(const char* line, size_t size, void* context)
 {
   auto& sink = *static_cast<LogSink*>(context);
   sink.line.assign(line, size);
@@ -58,12 +58,12 @@ void captureJSONL(const char* line, size_t size, void* context)
   // Never recursively redeliver an application log to the application.
   uecho_log_error("nested");
 }
-void releaseJSONL(void* context)
+void uecho_log_test_release_jsonl(void* context)
 {
   ++static_cast<LogSink*>(context)->releases;
 }
 
-void clearSelf(const char*, size_t, void* context)
+void uecho_log_test_clear_self(const char*, size_t, void* context)
 {
   auto& sink = *static_cast<LogSink*>(context);
   ++sink.calls;
@@ -81,7 +81,7 @@ BOOST_AUTO_TEST_CASE(LogJSONLRuntimeHandler)
   uecho_log_debug("disabled %d", ++evaluations);
   BOOST_CHECK_EQUAL(evaluations, 0);
 
-  BOOST_REQUIRE(uecho_log_set_jsonl_handler(captureJSONL, &sink, releaseJSONL, UECHO_LOG_ERROR, 0) > 0);
+  BOOST_REQUIRE(uecho_log_set_jsonl_handler(uecho_log_test_capture_jsonl, &sink, uecho_log_test_release_jsonl, UECHO_LOG_ERROR, 0) > 0);
   uecho_log_debug("filtered %d", ++evaluations);
   BOOST_CHECK_EQUAL(evaluations, 0);
   uecho_log_error("a%c%c%c%s", 0, '\n', '"', "東京");
@@ -99,7 +99,7 @@ BOOST_AUTO_TEST_CASE(LogShareSafeTargetNeverReceivesRawPackets)
 {
   LogSink sink;
   uecho_log_clear_targets();
-  BOOST_REQUIRE(uecho_log_set_jsonl_handler(captureJSONL, &sink, releaseJSONL, UECHO_LOG_ALL, 1) > 0);
+  BOOST_REQUIRE(uecho_log_set_jsonl_handler(uecho_log_test_capture_jsonl, &sink, uecho_log_test_release_jsonl, UECHO_LOG_ALL, 1) > 0);
   const byte packet = 0xAB;
   uecho_net_socket_debug("R", "private", "private", &packet, 1);
   uecho_log_error("ordinary");
@@ -113,7 +113,7 @@ BOOST_AUTO_TEST_CASE(LogHandlerMayClearItself)
 {
   LogSink sink;
   uecho_log_clear_targets();
-  BOOST_REQUIRE(uecho_log_set_jsonl_handler(clearSelf, &sink, releaseJSONL, UECHO_LOG_INFO, 0) > 0);
+  BOOST_REQUIRE(uecho_log_set_jsonl_handler(uecho_log_test_clear_self, &sink, uecho_log_test_release_jsonl, UECHO_LOG_INFO, 0) > 0);
   uecho_log_info("clear callback");
   BOOST_CHECK_EQUAL(sink.calls, 1);
   BOOST_CHECK_EQUAL(sink.releases, 1);
