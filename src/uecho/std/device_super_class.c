@@ -12,6 +12,7 @@
 
 #include <uecho/_object.h>
 #include <uecho/device.h>
+#include <uecho/misc.h>
 #include <uecho/std/_standard.h>
 
 /****************************************
@@ -120,6 +121,17 @@ char uecho_device_getstandardversion(uEchoObject* obj)
     return uEchoDeviceVersionUnknown;
 
   return verBytes[2];
+}
+
+bool uecho_device_decode_standard_version(byte groupCode, const byte* edt, size_t edtSize, char* release, byte* revision)
+{
+  if (!uecho_isdeviceclassgroupcode(groupCode) || !edt || edtSize != uEchoDeviceStandardVersionSize
+      || !release || !revision || edt[0] != 0x00 || edt[1] != 0x00 || edt[2] < 0x41 || 0x5A < edt[2])
+    return false;
+
+  *release = (char)edt[2];
+  *revision = edt[3];
+  return true;
 }
 
 /****************************************

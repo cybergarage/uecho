@@ -75,6 +75,22 @@ Get/Set/INF maps are follow-up units. Such a descriptor must preserve map failur
 provenance, vendor EPCs and session identity; standard mandatory flags must not be
 used as evidence of real device support.
 
+## Device-object Appendix release (EPC 0x82)
+
+The [ECHONET device-object Appendix §2.3](https://echonet.jp/wp/wp-content/uploads/pdf/General/Standard/Release/Release_R/Appendix_Release_R_r4.pdf#page=35)
+describes the device-object property as four EDT bytes: two reserved zero bytes,
+one ASCII release letter, and one binary revision number. For example,
+`00 00 50 02` is Appendix Release P rev.2. A zero revision is shown without a
+revision suffix. This is not the middleware version carried by the Node Profile
+property with the same EPC.
+
+C callers can use `uecho_device_decode_standard_version` to get both fields.
+For already-received device EPC 0x82 data, ObjC provides
+`[CGEchoValue appendixReleaseNameForData:edt groupCode:groupCode]`; in Swift use
+`CGEchoValue.appendixReleaseName(data: edt, groupCode: groupCode)`.
+Invalid EDT and non-device groups return no label; applications may still show
+the original bytes. The helper does not read or write device properties.
+
 ## Supported constraints and explicit limits
 
 Supported: signed/unsigned 8/16/32-bit big-endian numbers with integral bounds,

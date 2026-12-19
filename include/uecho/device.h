@@ -119,6 +119,14 @@ bool uecho_device_setmanufacturercode(uEchoObject* obj, uEchoManufactureCode cod
 bool uecho_device_isoperatingstatus(uEchoObject* obj);
 byte uecho_device_getinstallationlocation(uEchoObject* obj);
 char uecho_device_getstandardversion(uEchoObject* obj);
+/**
+ * Decode a device object's Standard Version Information (EPC 0x82) EDT.
+ *
+ * The device class group and four-byte 00 00 ASCII-letter revision form
+ * are validated. Node Profile version data is not an Appendix release.
+ * Both output pointers are required and remain unchanged on failure.
+ */
+bool uecho_device_decode_standard_version(byte groupCode, const byte* edt, size_t edtSize, char* release, byte* revision);
 bool uecho_device_isfaultstatus(uEchoObject* obj);
 uEchoManufactureCode uecho_device_getmanufacturercode(uEchoObject* obj);
 

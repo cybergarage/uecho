@@ -4,6 +4,19 @@
 @interface CGEchoValueTests : XCTestCase
 @end
 @implementation CGEchoValueTests
+
+- (void)testDeviceAppendixReleaseName
+{
+  const uint8_t releaseP2[] = { 0x00, 0x00, 0x50, 0x02 };
+  const uint8_t releaseF[] = { 0x00, 0x00, 0x46, 0x00 };
+  const uint8_t invalid[] = { 0x00, 0x01, 0x50, 0x02 };
+  NSData* data = [NSData dataWithBytes:releaseP2 length:sizeof(releaseP2)];
+  XCTAssertEqualObjects([CGEchoValue appendixReleaseNameForData:data groupCode:0x01], @"Release P rev.2");
+  XCTAssertEqualObjects([CGEchoValue appendixReleaseNameForData:[NSData dataWithBytes:releaseF length:sizeof(releaseF)] groupCode:0x02], @"Release F");
+  XCTAssertNil([CGEchoValue appendixReleaseNameForData:data groupCode:0x0E]);
+  XCTAssertNil([CGEchoValue appendixReleaseNameForData:[NSData data] groupCode:0x01]);
+  XCTAssertNil([CGEchoValue appendixReleaseNameForData:[NSData dataWithBytes:invalid length:sizeof(invalid)] groupCode:0x01]);
+}
 - (void)testScalarConversion
 {
   for (uint8_t code = 0x40; code <= 0x45; code++) {
