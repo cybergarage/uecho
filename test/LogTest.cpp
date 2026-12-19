@@ -42,3 +42,95 @@ BOOST_AUTO_TEST_CASE(LogOversizedPackets)
   }
   uecho_log_setlevel(UECHO_LOG_DEBUG);
 }
+
+namespace {
+struct LogSink {
+  std::string line;
+  int calls = 0;
+  int releases = 0;
+};
+
+void captureJSONL(const char* line, size_t size, void* context)
+{
+  auto& sink = *static_cast<LogSink*>(context);
+  sink.line.assign(line, size);
+  ++sink.calls;
+  // Never recursively redeliver an application log to the application.
+  uecho_log_error("nested");
+}
+void releaseJSONL(void* context)
+{
+  ++static_cast<LogSink*>(context)->releases;
+}
+
+void clearSelf(const char*, size_t, void* context)
+{
+  auto& sink = *static_cast<LogSink*>(context);
+  ++sink.calls;
+  uecho_log_set_jsonl_handler(nullptr, nullptr, nullptr, UECHO_LOG_NONE, 0);
+  BOOST_CHECK_EQUAL(sink.releases, 0);
+}
+}
+
+BOOST_AUTO_TEST_CASE(LogJSONLRuntimeHandler)
+{
+  LogSink sink;
+  uecho_log_clear_targets();
+  uecho_log_set_jsonl_handler(nullptr, nullptr, nullptr, UECHO_LOG_NONE, 0);
+  int evaluations = 0;
+  uecho_log_debug("disabled %d", ++evaluations);
+  BOOST_CHECK_EQUAL(evaluations, 0);
+
+  BOOST_REQUIRE(uecho_log_set_jsonl_handler(captureJSONL, &sink, releaseJSONL, UECHO_LOG_ERROR, 0) > 0);
+  uecho_log_debug("filtered %d", ++evaluations);
+  BOOST_CHECK_EQUAL(evaluations, 0);
+  uecho_log_error("a%c%c%c%s", 0, '\n', '"', "東京");
+  BOOST_CHECK_EQUAL(sink.calls, 1);
+  BOOST_CHECK(sink.line.find("\"schema_version\":1") != std::string::npos);
+  BOOST_CHECK(sink.line.find("\"severity\":1") != std::string::npos);
+  BOOST_CHECK(sink.line.find("\\u0000\\u000a\\\"東京") != std::string::npos);
+  BOOST_CHECK_EQUAL(sink.line.find('\n'), sink.line.size() - 1);
+  BOOST_CHECK_EQUAL(sink.releases, 0);
+  uecho_log_set_jsonl_handler(nullptr, nullptr, nullptr, UECHO_LOG_NONE, 0);
+  BOOST_CHECK_EQUAL(sink.releases, 1);
+}
+
+BOOST_AUTO_TEST_CASE(LogShareSafeTargetNeverReceivesRawPackets)
+{
+  LogSink sink;
+  uecho_log_clear_targets();
+  BOOST_REQUIRE(uecho_log_set_jsonl_handler(captureJSONL, &sink, releaseJSONL, UECHO_LOG_ALL, 1) > 0);
+  const byte packet = 0xAB;
+  uecho_net_socket_debug("R", "private", "private", &packet, 1);
+  uecho_log_error("ordinary");
+  BOOST_CHECK_EQUAL(sink.calls, 0);
+  uecho_log_set_jsonl_handler(nullptr, nullptr, nullptr, UECHO_LOG_NONE, 0);
+  BOOST_CHECK_EQUAL(sink.releases, 1);
+}
+
+
+BOOST_AUTO_TEST_CASE(LogHandlerMayClearItself)
+{
+  LogSink sink;
+  uecho_log_clear_targets();
+  BOOST_REQUIRE(uecho_log_set_jsonl_handler(clearSelf, &sink, releaseJSONL, UECHO_LOG_INFO, 0) > 0);
+  uecho_log_info("clear callback");
+  BOOST_CHECK_EQUAL(sink.calls, 1);
+  BOOST_CHECK_EQUAL(sink.releases, 1);
+  BOOST_CHECK_EQUAL(uecho_log_is_enabled(UECHO_LOG_INFO), 0);
+}
+
+BOOST_AUTO_TEST_CASE(LogBuiltInMasksAndLegacyThreshold)
+{
+  uecho_log_clear_targets();
+  BOOST_REQUIRE(uecho_log_add_target("stdout", UECHO_LOG_ERROR) > 0);
+  BOOST_REQUIRE(uecho_log_add_target("stderr", UECHO_LOG_DEBUG) > 0);
+  BOOST_CHECK(uecho_log_is_enabled(UECHO_LOG_DEBUG));
+  BOOST_CHECK(uecho_log_is_enabled(UECHO_LOG_ERROR));
+  BOOST_CHECK(!uecho_log_is_enabled(UECHO_LOG_WARN));
+  uecho_log_setlevel(UECHO_LOG_WARN);
+  BOOST_CHECK(uecho_log_is_enabled(UECHO_LOG_WARN));
+  BOOST_CHECK(!uecho_log_is_enabled(UECHO_LOG_INFO));
+  uecho_log_clear_targets();
+  BOOST_CHECK(!uecho_log_is_enabled(UECHO_LOG_ERROR));
+}
