@@ -141,6 +141,9 @@ bool uecho_socket_setreuseaddress(uEchoSocket* socket, bool flag);
 bool uecho_socket_setmulticastloop(uEchoSocket* sock, bool flag);
 bool uecho_socket_setmulticastttl(uEchoSocket* sock, int ttl);
 bool uecho_socket_settimeout(uEchoSocket* sock, int sec);
+#if !defined(WIN32) && !defined(ESP_PLATFORM)
+bool uecho_socket_setreceivetimeout(uEchoSocket* sock, int sec);
+#endif
 
 /****************************************
  * Function (DatagramPacket)
