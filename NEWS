@@ -1,3 +1,24 @@
+uEcho 1.5.0
+==========
+
+Changes since the published 1.4.4 release
+---------------------------------------
+
+- Discover peers from startup instance-list notifications, choose the
+  route-bound source socket for targeted discovery, and ignore looped empty
+  discovery replies (#26–#28).
+- Expose normalized MRA scalar schemas, official localized names and
+  machine-readable short names, exact named-state encoding, and typed
+  ECHONET property, object, access, and manufacturer metadata (#29–#31).
+  Metadata does not imply a device supports the property or permit writes;
+  complex schemas remain outside the generic scalar codec.
+- Stop and join discovery receivers before releasing cached nodes when the
+  controller restarts (#31).
+- Route log records through runtime-filtered JSON Lines handlers for stdout,
+  stderr, file and application callbacks (#33). Existing logging calls now
+  emit JSON Lines rather than plain text. Raw messages and packet dumps are
+  not sent to callbacks configured for share-safe events only.
+
 uEcho 1.4.4
 ==========
 

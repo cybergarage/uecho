@@ -1,3 +1,10 @@
+2026-12-20 Satoshi Konno <skonno@cybergarage.org>
+	* v1.5.0
+	* Improve discovery with startup notifications, route-bound unicast and looped-reply filtering (#26–#28).
+	* Expose normalized and localized MRA scalar metadata, exact state encoding and typed protocol fields (#29–#31).
+	* Join discovery receivers before resetting discovered nodes on restart (#31).
+	* Emit runtime-filtered JSON Lines to console, file and application logging handlers (#33).
+
 2026-10-31 Satoshi Konno <skonno@cybergarage.org>
 	* v1.4.4
 	* Fixed a NULL pointer write in uecho_message_setopcep() when allocating the property array fails; the OPC count is reset to 0 and false is returned (#22).
