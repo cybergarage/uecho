@@ -13,6 +13,7 @@ var server_8h =
     [ "uecho_server_isoptionenabled", "server_8h.html#a27c8a497a6014f08d3a1de992b80c56c", null ],
     [ "uecho_server_isrecvtimeout", "server_8h.html#ad5ad3aa07d32304885c073fad331f3a7", null ],
     [ "uecho_server_isudpserverenabled", "server_8h.html#a9da47f5186e337b3cf983aea5398f269", null ],
+    [ "UECHO_SERVER_RECV_TIMEOUT_SEC", "server_8h.html#ab8c262303bc15a2406bef1e94e0806e5", null ],
     [ "uecho_server_setoption", "server_8h.html#aa751bcb1d9f865957b208bee6f479cbe", null ],
     [ "uecho_udp_getsocket", "server_8h.html#a4409dc649040b82dd1d23fb3f60fcea8", null ],
     [ "uecho_udp_server_next", "server_8h.html#a05f520f43654ef816de1fd43d8a8f1d1", null ],

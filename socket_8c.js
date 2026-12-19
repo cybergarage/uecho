@@ -24,6 +24,7 @@ var socket_8c =
     [ "uecho_socket_setid", "socket_8c.html#a61f5781c0266551f2a1a30449ade1892", null ],
     [ "uecho_socket_setmulticastloop", "socket_8c.html#a07c5de307886d47bf4842519ee66cd5c", null ],
     [ "uecho_socket_setmulticastttl", "socket_8c.html#a3e6ffb1ebddc4ecaf170403337fd20b4", null ],
+    [ "uecho_socket_setreceivetimeout", "socket_8c.html#a4bfb2adf0cc2bb0d3231c7e8762a2af6", null ],
     [ "uecho_socket_setreuseaddress", "socket_8c.html#af1aa43e0fadbb67a109f5a235a3627da", null ],
     [ "uecho_socket_settimeout", "socket_8c.html#a95ace10afd7b0f2c7c90bd21b43b72cf", null ],
     [ "uecho_socket_skip", "socket_8c.html#afe20b3a830a642a435d548a31b921bee", null ],

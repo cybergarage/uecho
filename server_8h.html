@@ -74,6 +74,7 @@ $(document).ready(function(){initNavTree('server_8h.html',''); initResizable(); 
 <code>#include &lt;<a class="el" href="typedef_8h.html">uecho/typedef.h</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="list_8h.html">uecho/util/list.h</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="thread_8h.html">uecho/util/thread.h</a>&gt;</code><br />
+<code>#include &lt;errno.h&gt;</code><br />
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Data Structures</h2></td></tr>
@@ -86,7 +87,9 @@ Data Structures</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="define-members" name="define-members"></a>
 Macros</h2></td></tr>
-<tr class="memitem:ad5ad3aa07d32304885c073fad331f3a7"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="server_8h.html#ad5ad3aa07d32304885c073fad331f3a7">uecho_server_isrecvtimeout</a>(len)&#160;&#160;&#160;<a class="el" href="typedef_8h.html#a65e9886d74aaee76545e83dd09011727">false</a></td></tr>
+<tr class="memitem:ab8c262303bc15a2406bef1e94e0806e5"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="server_8h.html#ab8c262303bc15a2406bef1e94e0806e5">UECHO_SERVER_RECV_TIMEOUT_SEC</a>&#160;&#160;&#160;1</td></tr>
+<tr class="separator:ab8c262303bc15a2406bef1e94e0806e5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad5ad3aa07d32304885c073fad331f3a7"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="server_8h.html#ad5ad3aa07d32304885c073fad331f3a7">uecho_server_isrecvtimeout</a>(len)&#160;&#160;&#160;((len &lt; 0) &amp;&amp; ((errno == EAGAIN) || (errno == EWOULDBLOCK)))</td></tr>
 <tr class="separator:ad5ad3aa07d32304885c073fad331f3a7"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aa751bcb1d9f865957b208bee6f479cbe"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="server_8h.html#aa751bcb1d9f865957b208bee6f479cbe">uecho_server_setoption</a>(server,  value)&#160;&#160;&#160;(server-&gt;option = value)</td></tr>
 <tr class="separator:aa751bcb1d9f865957b208bee6f479cbe"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -419,7 +422,7 @@ Functions</h2></td></tr>
           <td>(</td>
           <td class="paramtype">&#160;</td>
           <td class="paramname">len</td><td>)</td>
-          <td>&#160;&#160;&#160;<a class="el" href="typedef_8h.html#a65e9886d74aaee76545e83dd09011727">false</a></td>
+          <td>&#160;&#160;&#160;((len &lt; 0) &amp;&amp; ((errno == EAGAIN) || (errno == EWOULDBLOCK)))</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -438,6 +441,20 @@ Functions</h2></td></tr>
           <td class="paramtype">&#160;</td>
           <td class="paramname">ctrl</td><td>)</td>
           <td>&#160;&#160;&#160;(!<a class="el" href="server_8h.html#a27c8a497a6014f08d3a1de992b80c56c">uecho_server_isoptionenabled</a>(ctrl, <a class="el" href="server_8h.html#adc29c2ff13d900c2f185ee95427fb06cadaaad10b23e3dcef5358428ebca368c9">uEchoServerOptionDisableUdpServer</a>))</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ab8c262303bc15a2406bef1e94e0806e5" name="ab8c262303bc15a2406bef1e94e0806e5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab8c262303bc15a2406bef1e94e0806e5">&#9670;&nbsp;</a></span>UECHO_SERVER_RECV_TIMEOUT_SEC</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define UECHO_SERVER_RECV_TIMEOUT_SEC&#160;&#160;&#160;1</td>
         </tr>
       </table>
 </div><div class="memdoc">

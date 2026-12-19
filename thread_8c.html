@@ -73,6 +73,10 @@ $(document).ready(function(){initNavTree('thread_8c.html',''); initResizable(); 
 Functions</h2></td></tr>
 <tr class="memitem:a821622a81941a0bd359aa5094c8f7be5"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="thread_8c.html#a821622a81941a0bd359aa5094c8f7be5">uecho_sig_handler</a> (int sign)</td></tr>
 <tr class="separator:a821622a81941a0bd359aa5094c8f7be5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a65b41b8ac7b17027ecd46af535d391c4"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="thread_8c.html#a65b41b8ac7b17027ecd46af535d391c4">uecho_thread_setrunnable</a> (<a class="el" href="thread_8h.html#abc9bfc27da79c5067e046e8dc84573e5">uEchoThread</a> *thread, <a class="el" href="typedef_8h.html#abb452686968e48b67397da5f97445f5b">bool</a> runnable)</td></tr>
+<tr class="separator:a65b41b8ac7b17027ecd46af535d391c4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6d5a8957a99c7863b7d04d56da4af773"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="typedef_8h.html#abb452686968e48b67397da5f97445f5b">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="thread_8c.html#a6d5a8957a99c7863b7d04d56da4af773">uecho_thread_getrunnable</a> (<a class="el" href="thread_8h.html#abc9bfc27da79c5067e046e8dc84573e5">uEchoThread</a> *thread)</td></tr>
+<tr class="separator:a6d5a8957a99c7863b7d04d56da4af773"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a9f2ff5c7da7238bebf3e56d1e33a0f0d"><td class="memItemLeft" align="right" valign="top">static void *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="thread_8c.html#a9f2ff5c7da7238bebf3e56d1e33a0f0d">posix_thread_proc</a> (void *param)</td></tr>
 <tr class="separator:a9f2ff5c7da7238bebf3e56d1e33a0f0d"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:af44239738f2d43fd4ddc94073d711640"><td class="memItemLeft" align="right" valign="top"><a class="el" href="thread_8h.html#abc9bfc27da79c5067e046e8dc84573e5">uEchoThread</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="thread_8c.html#af44239738f2d43fd4ddc94073d711640">uecho_thread_new</a> (void)</td></tr>
@@ -163,6 +167,32 @@ Functions</h2></td></tr>
           <td></td>
         </tr>
       </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a6d5a8957a99c7863b7d04d56da4af773" name="a6d5a8957a99c7863b7d04d56da4af773"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6d5a8957a99c7863b7d04d56da4af773">&#9670;&nbsp;</a></span>uecho_thread_getrunnable()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static <a class="el" href="typedef_8h.html#abb452686968e48b67397da5f97445f5b">bool</a> uecho_thread_getrunnable </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="thread_8h.html#abc9bfc27da79c5067e046e8dc84573e5">uEchoThread</a> *&#160;</td>
+          <td class="paramname"><em>thread</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
 </div><div class="memdoc">
 
 </div>
@@ -281,6 +311,42 @@ Functions</h2></td></tr>
           <td></td><td></td>
         </tr>
       </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a65b41b8ac7b17027ecd46af535d391c4" name="a65b41b8ac7b17027ecd46af535d391c4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a65b41b8ac7b17027ecd46af535d391c4">&#9670;&nbsp;</a></span>uecho_thread_setrunnable()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static void uecho_thread_setrunnable </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="thread_8h.html#abc9bfc27da79c5067e046e8dc84573e5">uEchoThread</a> *&#160;</td>
+          <td class="paramname"><em>thread</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="typedef_8h.html#abb452686968e48b67397da5f97445f5b">bool</a>&#160;</td>
+          <td class="paramname"><em>runnable</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
 </div><div class="memdoc">
 
 </div>
