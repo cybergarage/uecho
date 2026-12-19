@@ -6,6 +6,7 @@
 #import <CGEcho/CGEchoError.h>
 #import <CGEcho/CGEchoValue.h>
 #include <string.h>
+#include <uecho/device.h>
 #include <uecho/value.h>
 
 @implementation CGEchoValue
@@ -27,6 +28,19 @@
   result->_name = value.name ? [NSString stringWithUTF8String:value.name] : nil;
   result->_unit = value.unit ? [NSString stringWithUTF8String:value.unit] : nil;
   return result;
+}
+
++ (NSString*)appendixReleaseNameForData:(NSData*)data groupCode:(uint8_t)groupCode
+{
+  char release;
+  byte revision;
+  if (!uecho_device_decode_standard_version(groupCode, data.bytes, data.length, &release, &revision))
+    return nil;
+
+  if (!revision)
+    return [NSString stringWithFormat:@"Release %c", release];
+
+  return [NSString stringWithFormat:@"Release %c rev.%u", release, (unsigned int)revision];
 }
 
 - (instancetype)initPrivate

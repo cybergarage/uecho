@@ -45,6 +45,44 @@ BOOST_AUTO_TEST_CASE(DeviceDefaultProperties)
   uecho_object_delete(obj);
 }
 
+BOOST_AUTO_TEST_CASE(DeviceAppendixReleaseDecoding)
+{
+  const byte releaseP2[] = { 0x00, 0x00, 0x50, 0x02 };
+  const byte releaseF[] = { 0x00, 0x00, 0x46, 0x00 };
+  const byte reserved[] = { 0x01, 0x00, 0x50, 0x02 };
+  const byte reservedSecond[] = { 0x00, 0x01, 0x50, 0x02 };
+  const byte invalidRelease[] = { 0x00, 0x00, 0x70, 0x02 };
+  const byte middleware[] = { 0x01, 0x0D, 0x01, 0x00 };
+  const byte futureRelease[] = { 0x00, 0x00, 0x5A, 0xFF };
+  char release;
+  byte revision;
+
+  BOOST_REQUIRE(uecho_device_decode_standard_version(0x01, releaseP2, sizeof(releaseP2), &release, &revision));
+  BOOST_CHECK_EQUAL(release, 'P');
+  BOOST_CHECK_EQUAL(revision, 2);
+
+  BOOST_REQUIRE(uecho_device_decode_standard_version(0x02, releaseF, sizeof(releaseF), &release, &revision));
+  BOOST_CHECK_EQUAL(release, 'F');
+  BOOST_CHECK_EQUAL(revision, 0);
+
+  BOOST_REQUIRE(uecho_device_decode_standard_version(0x06, futureRelease, sizeof(futureRelease), &release, &revision));
+  BOOST_CHECK_EQUAL(release, 'Z');
+  BOOST_CHECK_EQUAL(revision, 255);
+
+  BOOST_CHECK(!uecho_device_decode_standard_version(0x0E, releaseP2, sizeof(releaseP2), &release, &revision));
+  BOOST_CHECK(!uecho_device_decode_standard_version(0x0E, middleware, sizeof(middleware), &release, &revision));
+  BOOST_CHECK(!uecho_device_decode_standard_version(0x01, reserved, sizeof(reserved), &release, &revision));
+  BOOST_CHECK(!uecho_device_decode_standard_version(0x01, reservedSecond, sizeof(reservedSecond), &release, &revision));
+  BOOST_CHECK(!uecho_device_decode_standard_version(0x01, invalidRelease, sizeof(invalidRelease), &release, &revision));
+  BOOST_CHECK(!uecho_device_decode_standard_version(0x01, releaseP2, 3, &release, &revision));
+  BOOST_CHECK(!uecho_device_decode_standard_version(0x01, releaseP2, 5, &release, &revision));
+  BOOST_CHECK(!uecho_device_decode_standard_version(0x01, NULL, 4, &release, &revision));
+  BOOST_CHECK(!uecho_device_decode_standard_version(0x01, releaseP2, sizeof(releaseP2), NULL, &revision));
+  BOOST_CHECK(!uecho_device_decode_standard_version(0x01, releaseP2, sizeof(releaseP2), &release, NULL));
+  BOOST_CHECK_EQUAL(release, 'Z');
+  BOOST_CHECK_EQUAL(revision, 255);
+}
+
 BOOST_AUTO_TEST_CASE(DeviceRequest)
 {
   uEchoMessage* msg;
