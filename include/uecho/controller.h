@@ -61,6 +61,8 @@ void uecho_controller_setpostwaitemilitime(uEchoController* ctrl, clock_t mtime)
 clock_t uecho_controller_getpostwaitemilitime(uEchoController* ctrl);
 bool uecho_controller_postmessage(uEchoController* ctrl, uEchoNode* node, uEchoMessage* reqMsg, uEchoMessage* resMsg);
 
+/* Serialize lifecycle calls on the owning thread, outside controller callbacks.
+ * Starting an already running controller restarts discovery. */
 bool uecho_controller_start(uEchoController* ctrl);
 bool uecho_controller_stop(uEchoController* ctrl);
 bool uecho_controller_isrunning(uEchoController* ctrl);

@@ -128,15 +128,17 @@ bool uecho_controller_hasmessagelistener(uEchoController* ctrl)
 
 bool uecho_controller_start(uEchoController* ctrl)
 {
-  bool allActionsSucceeded = true;
-
   if (!ctrl)
     return false;
 
-  allActionsSucceeded &= uecho_nodelist_clear(ctrl->nodes);
-  allActionsSucceeded &= uecho_node_start(ctrl->node);
+  /* A previous receiver may still be updating a discovered node. Join the
+   * previous workers before releasing any nodes they can access. */
+  if (!uecho_controller_stop(ctrl))
+    return false;
+  if (!uecho_nodelist_clear(ctrl->nodes))
+    return false;
 
-  return allActionsSucceeded;
+  return uecho_node_start(ctrl->node);
 }
 
 /****************************************
