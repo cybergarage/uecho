@@ -58,7 +58,7 @@ Implementing ECHONET Lite controllers and devices from scratch requires handling
 
 ## Related projects
 
-[uecho-simulator](https://github.com/cybergarage/uecho-simulator) is a small ECHONET Lite development simulator with virtual lighting, air conditioning, and temperature sensing. It provides a full-screen terminal UI and a live, read-only browser preview, runs offline by default, and implements limited device profiles.
+[uecho-simulator](https://github.com/cybergarage/uecho-simulator) is a small ECHONET Lite development simulator with virtual lighting, air conditioning, and temperature sensing. It provides a full-screen terminal UI, a live, read-only browser preview, and a limited set of device profiles. Since [uecho-simulator v1.1.0](https://github.com/cybergarage/uecho-simulator/blob/v1.1.0/docs/RELEASE.md#changes-and-migration), normal startup enables ECHONET Lite networking on one interface. Pass `--offline` to run without ECHONET Lite traffic.
 
 ## References
 
