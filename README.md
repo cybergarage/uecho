@@ -9,30 +9,6 @@ uEcho for C (`uecho`) is a portable, cross-platform framework for developing [EC
 
 `uecho` runs on macOS and Linux, and on ESP32 microcontrollers as an [ESP-IDF](https://github.com/cybergarage/uecho/blob/master/doc/espidf.md) component.
 
-## Runtime logging
-
-The C logger emits one UTF-8 JSON object per line. Records use the same
-`schema_version`, UTC `timestamp`, numeric `severity`, `event`, and
-`message` framing as mUPnP. Enable an explicit severity mask using
-`uecho_log_add_target("stdout", UECHO_LOG_ERROR | UECHO_LOG_DEBUG)`, add
-`stderr` or a file path, or attach a process-wide callback with
-`uecho_log_set_jsonl_handler`. The legacy `uecho_log_setlevel` remains a
-threshold for implicit stdout and is off by default; explicit targets are
-independent and stdout is not written twice when enabled by both routes.
-
-Callback lines are borrowed only while called, include the final newline,
-and may be delivered by different threads. The callback runs outside the
-logger lock; replacing or clearing it defers releasing its context until
-all outstanding calls finish. Clear file/stream targets with
-`uecho_log_clear_targets` and the callback with a null handler. File targets
-are truncated on first registration and owned by the library.
-
-Existing free-form messages, particularly packet debug logs, may contain
-network addresses or payloads. They are not share-safe and are never sent
-to a callback registered with `shareSafeOnly`. No share-safe event
-producers are added here. Log macros keep DEBUG compiled but skip message
-argument evaluation when no enabled target is available.
-
 ## What is uEcho?
 
 `uecho` provides APIs for controlling [ECHONET Lite][enet] devices and implementing device applications. Its C API follows object-oriented naming conventions, with functions grouped into components such as `Controller`, `Node`, `Class`, and `Object`.
